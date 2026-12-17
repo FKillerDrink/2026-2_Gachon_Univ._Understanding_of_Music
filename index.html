@@ -1,0 +1,1159 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>음악의 이해 청취 퀴즈</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow programme-booklet column. A sticky stepper (Play › More › Most › Replay) shows the sieve;
+   the player is a five-line staff with a playhead running over the clip's real seconds. */
+:root{
+  --paper:#F1F2F4; --card:#FFFFFF; --ink:#162030; --muted:#566073; --faint:#7F889A; --line:#D9DEE6; --staff:#C3CAD6;
+  --brass:#8C5D0E; --on-brass:#FFFFFF; --brass-soft:#F2E3C1;
+  --more:#9A4407; --more-soft:#FBE4CA; --most:#A41F35; --most-soft:#F8D5DC;
+  --ok:#1C7448; --ok-soft:#D3EEDF; --focus:#2D69D3; --c5:#23577F; --c5-soft:#DCE8F3;
+  --shadow:0 1px 2px rgb(22 32 48 / .06),0 6px 18px rgb(22 32 48 / .06);
+  --font-display:"Gowun Batang","Noto Serif KR","AppleMyungjo","Batang",serif;
+  --font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0E1117; --card:#161B24; --ink:#E6EAF1; --muted:#A0A9B8; --faint:#768093; --line:#283041; --staff:#3A4459;
+  --brass:#E4B65E; --on-brass:#1B1407; --brass-soft:#3A2E15;
+  --more:#F49C4D; --more-soft:#3B2715; --most:#F2737F; --most-soft:#3D1B22;
+  --ok:#5BCB93; --ok-soft:#133022; --focus:#86ACFF; --c5:#86BCEB; --c5-soft:#16283A;
+  --shadow:0 1px 2px rgb(0 0 0 / .4),0 8px 22px rgb(0 0 0 / .28);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E1117; --card:#161B24; --ink:#E6EAF1; --muted:#A0A9B8; --faint:#768093; --line:#283041; --staff:#3A4459;
+  --brass:#E4B65E; --on-brass:#1B1407; --brass-soft:#3A2E15;
+  --more:#F49C4D; --more-soft:#3B2715; --most:#F2737F; --most-soft:#3D1B22;
+  --ok:#5BCB93; --ok-soft:#133022; --focus:#86ACFF; --c5:#86BCEB; --c5-soft:#16283A;
+  --shadow:0 1px 2px rgb(0 0 0 / .4),0 8px 22px rgb(0 0 0 / .28);
+  color-scheme:dark}
+html,body{background:var(--paper);color:var(--ink)}
+body{font-family:var(--font-body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+*,*::before,*::after{box-sizing:border-box}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* header + stepper */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:12px 8px}
+.brand-t{font-family:var(--font-display);font-size:17px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.brand-t span{color:var(--muted);font-weight:400}
+.sync{font-size:12px;color:var(--faint);text-align:right}
+.sync[data-mode="error"]{color:var(--most)}
+.steps{display:flex;align-items:stretch;gap:2px;padding-block:0 10px}
+.chev{display:flex;align-items:center;color:var(--faint);font-size:15px;padding:0 1px}
+.step{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 9px 6px;border:1px solid var(--line);border-radius:10px;background:transparent;cursor:pointer;text-align:left}
+.step-n{font-family:var(--font-mono);font-weight:600;font-size:13px;letter-spacing:.02em}
+.step-s{display:flex;align-items:center;gap:3px;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.step svg{width:12px;height:12px;flex:none}
+.step.is-on{background:var(--card);border-color:var(--ink);box-shadow:var(--shadow)}
+.step-more.is-on{border-color:var(--more)}
+.step-most.is-on{border-color:var(--most)}
+.step-replay.is-on{border-color:var(--brass)}
+.step-more .step-n{color:var(--more)}
+.step-most .step-n{color:var(--most)}
+.step.is-locked .step-n,.step.is-locked .step-s{color:var(--faint)}
+.step .ok-mark{color:var(--ok)}
+
+main{padding-block:18px 40px;display:flex;flex-direction:column;gap:18px}
+.eyebrow{margin:0;font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.h1{margin:2px 0 0;font-family:var(--font-display);font-weight:700;font-size:28px;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.h1 .num{font-family:var(--font-mono);font-weight:600}
+.h2{margin:0;font-family:var(--font-display);font-weight:700;font-size:20px;line-height:1.3;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lead{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.hero{display:flex;flex-direction:column;gap:12px}
+.hero > *{margin-block:0}
+.tone-more .eyebrow{color:var(--more)}
+.tone-most .eyebrow{color:var(--most)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card > p{margin:0;color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--faint)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--brass);border-color:var(--brass);color:var(--on-brass);font-weight:600}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn.big{min-height:50px;font-size:16px;width:100%}
+.btn.warn{color:var(--most);border-color:var(--most)}
+.link{background:none;border:0;padding:6px 2px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14px}
+.link.danger{color:var(--most)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:13px;color:var(--muted);margin:0}
+
+/* settings */
+.settings{display:flex;flex-direction:column;gap:8px}
+.set{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.set-l{font-size:13px;color:var(--muted);min-width:64px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg-b{border:0;background:transparent;padding:6px 11px;font-size:13.5px;cursor:pointer;color:var(--muted)}
+.seg-b + .seg-b{border-left:1px solid var(--line)}
+.seg-b.on{background:var(--ink);color:var(--paper);font-weight:600}
+
+/* flow list */
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.flow li{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.flow .fn{font-family:var(--font-mono);font-weight:600;font-size:13px}
+.flow .fd{color:var(--muted);font-size:14px;min-width:0}
+.flow .fs{font-size:12px;font-family:var(--font-mono);color:var(--faint);white-space:nowrap}
+.flow .fs.done{color:var(--ok)}
+.flow .fs.now{color:var(--brass);font-weight:600}
+
+/* player: five-line staff */
+.player{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;row-gap:4px;align-items:center;--p:0}
+.playbtn{grid-row:1 / span 2;width:58px;height:58px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)}
+.playbtn svg{width:26px;height:26px;fill:currentColor}
+.playbtn .i-stop{display:none}
+.player.is-playing .playbtn .i-play{display:none}
+.player.is-playing .playbtn .i-stop{display:block}
+.staffbox{position:relative;min-width:0}
+.staff{position:relative;height:41px;background:repeating-linear-gradient(to bottom,var(--staff) 0 1px,transparent 1px 10px);overflow:hidden;border-radius:2px}
+.played{position:absolute;inset:0 auto 0 0;width:calc(var(--p) * 100%);background:var(--brass-soft);mix-blend-mode:normal;opacity:.85}
+.staff::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,var(--staff) 0 1px,transparent 1px 10px);pointer-events:none}
+.head{position:absolute;top:-2px;bottom:-2px;left:calc(var(--p) * 100%);width:2px;margin-left:-1px;background:var(--brass)}
+.ptime{grid-column:2;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.player.is-loading .ptime .t{color:var(--brass)}
+.playbtn[disabled]{cursor:default;box-shadow:none}
+.player[data-mode="run"].is-playing .playbtn .i-stop{display:none}
+.player[data-mode="run"].is-playing .playbtn .i-play{display:block;opacity:.55}
+.player.is-done .playbtn{opacity:.3}
+.player.is-done .played{width:100%}
+.aerr{margin:0;font-size:13px;color:var(--most)}
+
+/* run */
+.run{display:flex;flex-direction:column;gap:14px}
+.qmeta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--muted)}
+.bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--brass)}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow)}
+.qprompt{margin:0;font-size:16.5px;font-weight:600;line-height:1.5}
+.qprompt .sel{font-weight:400;color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;width:100%;min-height:50px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card);cursor:pointer;text-align:left}
+.opt:hover{border-color:var(--faint)}
+.opt .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--faint);display:grid;place-items:center}
+.opt .otext{min-width:0;font-size:15.5px;line-height:1.4;overflow-wrap:anywhere}
+.opt kbd{font-family:var(--font-mono);font-size:11px;color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.opt.is-right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-right .dot{border-color:var(--ok);background:var(--ok)}
+.opt.is-wrong{border-color:var(--most);background:var(--most-soft)}
+.opt.is-wrong .dot{border-color:var(--most);background:var(--most)}
+.opt.is-right .dot::after,.opt.is-wrong .dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--card)}
+.opt.is-dim{opacity:.55}
+.opt[aria-disabled="true"]{cursor:default}
+.verdict{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;border:1px solid}
+.verdict.ok{border-color:var(--ok);background:var(--ok-soft)}
+.verdict.bad{border-color:var(--most);background:var(--most-soft)}
+.vtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.verdict.ok .vtop strong{color:var(--ok)}
+.verdict.bad .vtop strong{color:var(--most)}
+.ans{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ans-meta{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--muted)}
+.ans-meta .ans-c{color:var(--ink);font-weight:600;font-size:14px}
+.ans-t{font-family:var(--font-display);font-size:19px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.ans-src{font-size:12.5px;color:var(--muted)}
+.qfoot{display:flex;flex-direction:column;gap:10px}
+.qfoot-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--most);border-radius:10px;background:var(--most-soft);font-size:14px}
+
+/* tags */
+.tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.tag{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-mono);font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.tag.more{color:var(--more);background:var(--more-soft)}
+.tag.most{color:var(--most);background:var(--most-soft)}
+.tag.ok{color:var(--ok);background:var(--ok-soft)}
+.tag.plain{color:var(--muted);background:transparent;border:1px solid var(--line)}
+
+/* lists */
+.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:auto 34px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow.nocheck{grid-template-columns:34px 1fr auto}
+.pno{font-family:var(--font-mono);font-size:13px;color:var(--faint)}
+.pmain{min-width:0;display:flex;flex-direction:column;gap:2px}
+.pc{font-size:12.5px;color:var(--muted)}
+.pt{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.pmain .tags{justify-content:flex-start;margin-top:2px}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
+.icon-btn svg{width:15px;height:15px;fill:currentColor}
+.icon-btn .i-stop{display:none}
+.icon-btn.is-playing{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.icon-btn.is-playing .i-play{display:none}
+.icon-btn.is-playing .i-stop{display:block}
+.cb{width:20px;height:20px;accent-color:var(--brass)}
+.empty{padding:14px 0;color:var(--muted);margin:0;border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;color:var(--muted)}
+.chip.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+.hist{width:100%;border-collapse:collapse;font-size:14px}
+.hist td{padding:7px 0;border-bottom:1px solid var(--line)}
+.hist td:last-child{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.hist td.when{color:var(--faint);font-size:12.5px}
+.reveal-box{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:12px}
+.reveal-box.is-open{border-style:solid}
+.rv-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.rv-row .note{flex:1 1 180px}
+.rv-btn{min-width:7.5em}
+.sum-score{font-family:var(--font-mono);font-weight:600;font-size:44px;line-height:1;letter-spacing:-.02em}
+.sum-score small{font-size:20px;color:var(--muted);font-weight:500}
+.step-mx .step-n{color:var(--c5)}
+.step-mx.is-on{border-color:var(--c5)}
+.tone-mx .eyebrow{color:var(--c5)}
+.tag.mx{color:var(--c5);background:var(--c5-soft)}
+.flow .fs.open{color:var(--c5);font-weight:600}
+@media (max-width:520px){ .steps.five{gap:4px} .steps.five .chev{display:none} .steps.five .step{padding:7px 6px 6px} .steps.five .step-n{font-size:12px} .steps.five .step-s{font-size:11px} }
+.subj{display:flex;flex-direction:column;gap:8px;margin:0;border:1px solid var(--c5);background:var(--c5-soft);border-radius:12px;padding:12px 14px}
+.subj-q{margin:0;font-size:15px}
+.subj-q b{color:var(--c5)}
+.subj-row{display:flex;gap:8px}
+.subj-in{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.subj-in:focus{outline:2px solid var(--focus);outline-offset:1px}
+.typed{margin:0;font-size:14.5px;overflow-wrap:anywhere}
+.typed .k{display:inline-block;min-width:76px;margin-right:6px;font-size:12.5px;color:var(--muted)}
+.subj-l{margin:2px 0 -4px;font-size:13px;color:var(--muted)}
+.subj-in.wide{width:100%;flex:none}
+.pm{display:inline-block;margin-left:8px;font-size:12px;font-weight:600}
+.pm.ok{color:var(--ok)}
+.pm.bad{color:var(--most)}
+footer.foot{border-top:1px solid var(--line);padding-block:14px 28px;font-size:12.5px;color:var(--faint);display:flex;flex-direction:column;gap:8px}
+@media (min-width:560px){ .h1{font-size:32px} .btn.big{width:auto;min-width:220px} }
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important} }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><div class="brand-t">음악의 이해 <span>청취 퀴즈</span></div><div class="sync" id="sync" data-mode="init">기록 불러오는 중</div></div>
+    <nav class="steps" id="steps" role="tablist" aria-label="학습 단계"></nav>
+  </div>
+</header>
+<main class="wrap" id="view"></main>
+<footer class="wrap foot" id="foot"></footer>
+
+<script type="application/json" id="quiz-data">{"v":15,"pieces":[{"n":1,"c":"바흐","t":"골드베르크 변주곡 중 아리아 (BWV 988)","s":"골드베르크 변주곡 중 아리아","tb":["골드베르크 변주곡 중 아리아"],"tc":["골드베르크 변주곡 중 아리아"],"lf":"골드베르크 변주곡 중 아리아","ls":"골드베르크 변주곡 중 아리아","lq":null,"vr":null,"g":["kb","baroque","pno"],"ky":[["골드베르크변주곡","아리아"]],"kn":[],"kd":["골드베르크 변주곡 중 아리아"],"r":0},{"n":2,"c":"바흐","t":"칸타타 208번 중 '양들은 한가로이 풀을 뜯고' (페트리 편곡)","s":"칸타타 208번 중 '양들은 한가로이 풀을 뜯고'","tb":["'양들은 한가로이 풀을 뜯고'"],"tc":["'양들은 한가로이 풀을 뜯고'"],"lf":"'양들은 한가로이 풀을 뜯고'","ls":"'양들은 한가로이 풀을 뜯고'","lq":"'양들은 한가로이 풀을 뜯고'","vr":null,"g":["vocal","baroque","aria"],"ky":["양들은한가로이풀을뜯고"],"kn":[],"kd":["'양들은 한가로이 풀을 뜯고'"],"r":0},{"n":3,"c":"바흐","t":"무반주 첼로 모음곡 1번 G장조 중 프렐류드","s":"무반주 첼로 모음곡 1번 G장조 중 프렐류드","tb":["무반주 첼로 모음곡 1번 G장조 중 프렐류드","무반주 첼로 모음곡 중 프렐류드"],"tc":["무반주 첼로 모음곡 1번 G장조 중 프렐류드","무반주 첼로 모음곡 중 프렐류드"],"lf":"무반주 첼로 모음곡 1번 G장조 중 프렐류드","ls":"무반주 첼로 모음곡 중 프렐류드","lq":null,"vr":null,"g":["solo","baroque","vc"],"ky":[["무반주첼로모음곡","프렐류드"]],"kn":[],"kd":["무반주 첼로 모음곡 중 프렐류드"],"r":0},{"n":4,"c":"바흐","t":"무반주 바이올린 파르티타 2번 D단조 중 샤콘느","s":"무반주 바이올린 파르티타 2번 D단조 중 샤콘느","tb":["무반주 바이올린 파르티타 2번 D단조 중 샤콘느","무반주 바이올린 파르티타 중 샤콘느"],"tc":["무반주 바이올린 파르티타 2번 D단조 중 샤콘느","무반주 바이올린 파르티타 중 샤콘느"],"lf":"무반주 바이올린 파르티타 2번 D단조 중 샤콘느","ls":"무반주 바이올린 파르티타 중 샤콘느","lq":null,"vr":null,"g":["solo","baroque","vn"],"ky":[["무반주바이올린파르티타","샤콘"]],"kn":[],"kd":["무반주 바이올린 파르티타 중 샤콘느"],"r":1},{"n":5,"c":"하이든","t":"교향곡 94번 '놀람' 2악장","s":"교향곡 94번 '놀람' 2악장","tb":["'놀람'"],"tc":["'놀람'"],"lf":"'놀람'","ls":"'놀람'","lq":"'놀람'","vr":null,"g":["sym","classical"],"ky":["놀람"],"kn":[],"kd":["'놀람'"],"r":1},{"n":6,"c":"하이든","t":"현악 4중주 62번 '황제' 2악장","s":"현악 4중주 62번 '황제' 2악장","tb":["'황제'"],"tc":["'황제'"],"lf":"'황제'","ls":"'황제'","lq":"'황제'","vr":null,"g":["chamber","classical","str"],"ky":["황제"],"kn":[],"kd":["'황제'"],"r":1},{"n":7,"c":"하이든","t":"트럼펫 협주곡 E♭장조 3악장","s":"트럼펫 협주곡 E♭장조 3악장","tb":["트럼펫 협주곡 E♭장조 3악장","트럼펫 협주곡"],"tc":["트럼펫 협주곡 E♭장조 3악장","트럼펫 협주곡"],"lf":"트럼펫 협주곡 E♭장조 3악장","ls":"트럼펫 협주곡","lq":null,"vr":null,"g":["conc","classical","brass"],"ky":["트럼펫협주곡"],"kn":[],"kd":["트럼펫 협주곡"],"r":1},{"n":8,"c":"모차르트","t":"오보에 협주곡 C장조 1악장 (K. 314)","s":"오보에 협주곡 C장조 1악장","tb":["오보에 협주곡 C장조 1악장","오보에 협주곡"],"tc":["오보에 협주곡 C장조 1악장","오보에 협주곡"],"lf":"오보에 협주곡 C장조 1악장","ls":"오보에 협주곡","lq":null,"vr":null,"g":["conc","classical","ww"],"ky":["오보에협주곡"],"kn":[],"kd":["오보에 협주곡"],"r":0},{"n":9,"c":"모차르트","t":"아이네 클라이네 나흐트뮤직 전곡","s":"아이네 클라이네 나흐트뮤직","tb":["아이네 클라이네 나흐트뮤직","작은 밤의 음악"],"tc":["아이네 클라이네 나흐트뮤직","작은 밤의 음악"],"lf":"아이네 클라이네 나흐트뮤직","ls":"작은 밤의 음악","lq":null,"vr":null,"g":["chamber","classical","str"],"ky":["아이네클라이네나흐트뮤직","아이네클라이네나흐트무지크","작은밤의음악"],"kn":[],"kd":["아이네 클라이네 나흐트뮤직","작은 밤의 음악"],"r":1,"ta":["아이네 클라이네 나흐트뮤직 전곡","작은 밤의 음악 전곡"],"alt":1},{"n":10,"c":"모차르트","t":"클라리넷 협주곡 A장조 1악장 (K. 622)","s":"클라리넷 협주곡 A장조 1악장","tb":["클라리넷 협주곡 A장조 1악장","클라리넷 협주곡"],"tc":["클라리넷 협주곡 A장조 1악장","클라리넷 협주곡"],"lf":"클라리넷 협주곡 A장조 1악장","ls":"클라리넷 협주곡","lq":null,"vr":null,"g":["conc","classical","ww"],"ky":["클라리넷협주곡"],"kn":[],"kd":["클라리넷 협주곡"],"r":1},{"n":11,"c":"모차르트","t":"오페라 '피가로의 결혼' 서곡 (K. 492)","s":"오페라 '피가로의 결혼' 서곡","tb":["'피가로의 결혼' 서곡","'피가로의 결혼'"],"tc":["'피가로의 결혼' 서곡","'피가로의 결혼'"],"lf":"'피가로의 결혼' 서곡","ls":"'피가로의 결혼' 서곡","lq":"'피가로의 결혼'","vr":"'피가로의 결혼' 야상곡","g":["ov","opera","classical"],"ky":["피가로의결혼"],"kn":["야상곡"],"kd":["'피가로의 결혼' (서곡)"],"r":1},{"n":12,"c":"베토벤","t":"피아노 소나타 17번 '템페스트' 3악장","s":"피아노 소나타 17번 '템페스트' 3악장","tb":["'템페스트'"],"tc":["'템페스트'"],"lf":"'템페스트'","ls":"'템페스트'","lq":"'템페스트'","vr":null,"g":["pno","sonata"],"ky":["템페스트"],"kn":[],"kd":["'템페스트'"],"r":0},{"n":13,"c":"베토벤","t":"교향곡 3번 '영웅' 1악장 (Op. 55)","s":"교향곡 3번 '영웅' 1악장","tb":["'영웅'"],"tc":["'영웅'"],"lf":"'영웅'","ls":"'영웅'","lq":"'영웅'","vr":null,"g":["sym"],"ky":["영웅"],"kn":[],"kd":["'영웅'"],"r":1},{"n":14,"c":"파가니니","t":"끝없는 운동, Op. 11 - 플루트 버전","s":"끝없는 운동","tb":["끝없는 운동"],"tc":["끝없는 운동"],"lf":"끝없는 운동","ls":"끝없는 운동","lq":null,"vr":null,"g":["solo","flute","virtuoso"],"ky":["끝없는운동"],"kn":[],"kd":["끝없는 운동"],"r":0},{"n":15,"c":"슈베르트","t":"가곡 '너는 나의 안식' (D. 776)","s":"가곡 '너는 나의 안식'","tb":["'너는 나의 안식'"],"tc":["'너는 나의 안식'"],"lf":"'너는 나의 안식'","ls":"'너는 나의 안식'","lq":"'너는 나의 안식'","vr":null,"g":["lied","vocal"],"ky":["너는나의안식"],"kn":[],"kd":["'너는 나의 안식'"],"r":0},{"n":16,"c":"멘델스존","t":"'한여름 밤의 꿈' 중 서곡","s":"'한여름 밤의 꿈' 중 서곡","tb":["'한여름 밤의 꿈'"],"tc":["'한여름 밤의 꿈'"],"lf":"'한여름 밤의 꿈'","ls":"'한여름 밤의 꿈'","lq":"'한여름 밤의 꿈'","vr":null,"g":["ov","orch"],"ky":["한여름밤의꿈"],"kn":["야상곡"],"kd":["'한여름 밤의 꿈' (서곡)"],"r":1},{"n":17,"c":"멘델스존","t":"교향곡 4번 '이탈리아' 1악장 (Op. 90)","s":"교향곡 4번 '이탈리아' 1악장","tb":["'이탈리아'"],"tc":["'이탈리아'"],"lf":"'이탈리아'","ls":"'이탈리아'","lq":"'이탈리아'","vr":null,"g":["sym"],"ky":["이탈리아"],"kn":[],"kd":["'이탈리아'"],"r":0},{"n":18,"c":"쇼팽","t":"24개의 전주곡 중 15번 '빗방울' (Op. 28-15)","s":"24개의 전주곡 중 15번 '빗방울'","tb":["'빗방울'"],"tc":["'빗방울'"],"lf":"'빗방울'","ls":"'빗방울'","lq":"'빗방울'","vr":null,"g":["pno","romantic"],"ky":["빗방울"],"kn":[],"kd":["'빗방울'"],"r":0},{"n":19,"c":"쇼팽","t":"녹턴 2번 E♭장조 (Op. 9-2)","s":"녹턴 2번 E♭장조","tb":["녹턴 2번 E♭장조","녹턴"],"tc":["녹턴 2번 E♭장조","녹턴"],"lf":"녹턴 2번 E♭장조","ls":"녹턴","lq":null,"vr":null,"g":["pno","romantic"],"ky":["녹턴"],"kn":[],"kd":["녹턴"],"r":1},{"n":20,"c":"슈만","t":"가곡 '헌정' (Op. 25-1)","s":"가곡 '헌정'","tb":["'헌정'"],"tc":["'헌정'"],"lf":"'헌정'","ls":"'헌정'","lq":"'헌정'","vr":null,"g":["lied","vocal"],"ky":["헌정"],"kn":[],"kd":["'헌정'"],"r":0},{"n":21,"c":"리스트","t":"위안곡 3번 D♭장조 (S. 172)","s":"위안곡 3번 D♭장조","tb":["위안곡 3번 D♭장조","위안곡"],"tc":["위안곡 3번 D♭장조","위안곡"],"lf":"위안곡 3번 D♭장조","ls":"위안곡","lq":null,"vr":null,"g":["pno","romantic"],"ky":["위안곡"],"kn":[],"kd":["위안곡"],"r":0},{"n":22,"c":"바그너","t":"베젠동크 가곡 5번 '꿈'","s":"베젠동크 가곡 5번 '꿈'","tb":["'꿈'"],"tc":["'꿈'"],"lf":"'꿈'","ls":"'꿈'","lq":"'꿈'","vr":null,"g":["lied","vocal"],"ky":["꿈"],"kn":["한여름","사랑의꿈"],"kd":["'꿈'"],"r":0},{"n":23,"c":"베르디","t":"오페라 '나부코' 중 히브리 노예들의 합창","s":"오페라 '나부코' 중 히브리 노예들의 합창","tb":["'나부코' 중 히브리 노예들의 합창","히브리 노예들의 합창"],"tc":["'나부코' 중 히브리 노예들의 합창","히브리 노예들의 합창"],"lf":"'나부코' 중 히브리 노예들의 합창","ls":"'나부코' 중 히브리 노예들의 합창","lq":"히브리 노예들의 합창","vr":null,"g":["opera","chorus","vocal"],"ky":["히브리노예들의합창"],"kn":[],"kd":["히브리 노예들의 합창"],"r":1},{"n":24,"c":"베르디","t":"오페라 '일 트로바토레' 중 대장간의 합창","s":"오페라 '일 트로바토레' 중 대장간의 합창","tb":["'일 트로바토레' 중 대장간의 합창","대장간의 합창"],"tc":["'일 트로바토레' 중 대장간의 합창","대장간의 합창"],"lf":"'일 트로바토레' 중 대장간의 합창","ls":"'일 트로바토레' 중 대장간의 합창","lq":"대장간의 합창","vr":null,"g":["opera","chorus","vocal"],"ky":["대장간의합창"],"kn":[],"kd":["대장간의 합창"],"r":1},{"n":25,"c":"스메타나","t":"교향시 '나의 조국' 중 2번 '몰다우'","s":"교향시 '나의 조국' 중 2번 '몰다우'","tb":["'나의 조국' 중 '몰다우'","'몰다우'"],"tc":["'나의 조국' 중 '몰다우'","'몰다우'"],"lf":"'나의 조국' 중 '몰다우'","ls":"'나의 조국' 중 '몰다우'","lq":"'몰다우'","vr":null,"g":["tone","orch"],"ky":["몰다우"],"kn":[],"kd":["'몰다우'"],"r":1},{"n":26,"c":"브람스","t":"가곡 '멜로디처럼 내게 오네' (Op. 105-1)","s":"가곡 '멜로디처럼 내게 오네'","tb":["'멜로디처럼 내게 오네'"],"tc":["'멜로디처럼 내게 오네'"],"lf":"'멜로디처럼 내게 오네'","ls":"'멜로디처럼 내게 오네'","lq":"'멜로디처럼 내게 오네'","vr":null,"g":["lied","vocal"],"ky":["멜로디처럼내게오네"],"kn":[],"kd":["'멜로디처럼 내게 오네'"],"r":0},{"n":27,"c":"비제","t":"오페라 '카르멘' 중 하바네라 ('사랑은 길들여지지 않는 새')","s":"오페라 '카르멘' 중 하바네라 ('사랑은 길들여지지 않는 새')","tb":["'카르멘' 중 하바네라 ('사랑은 길들여지지 않는 새')","하바네라 ('사랑은 길들여지지 않는 새')"],"tc":["'카르멘' 중 하바네라 ('사랑은 길들여지지 않는 새')","하바네라 ('사랑은 길들여지지 않는 새')"],"lf":"'카르멘' 중 하바네라 ('사랑은 길들여지지 않는 새')","ls":"'카르멘' 중 하바네라 ('사랑은 길들여지지 않는 새')","lq":"하바네라 ('사랑은 길들여지지 않는 새')","vr":null,"g":["opera","aria","vocal"],"ky":["하바네라","사랑은길들여지지않는새"],"kn":[],"kd":["하바네라","'사랑은 길들여지지 않는 새'"],"r":0},{"n":28,"c":"무소르그스키","t":"모음곡 '전람회의 그림' 중 산책","s":"모음곡 '전람회의 그림' 중 산책","tb":["'전람회의 그림'"],"tc":["'전람회의 그림'"],"lf":"'전람회의 그림'","ls":"'전람회의 그림'","lq":"'전람회의 그림'","vr":null,"g":["suite","orch","pno"],"ky":["전람회의그림"],"kn":[],"kd":["'전람회의 그림'"],"r":1},{"n":29,"c":"차이코프스키","t":"피아노 협주곡 1번 B♭단조 1악장 (Op. 23)","s":"피아노 협주곡 1번 B♭단조 1악장","tb":["피아노 협주곡 1번 B♭단조 1악장","피아노 협주곡"],"tc":["피아노 협주곡 1번 B♭단조 1악장","피아노 협주곡"],"lf":"피아노 협주곡 1번 B♭단조 1악장","ls":"피아노 협주곡","lq":null,"vr":null,"g":["conc","pnoconc"],"ky":["피아노협주곡"],"kn":["2번"],"kd":["피아노 협주곡 (2번이 아님)"],"r":1},{"n":30,"c":"드보르작","t":"교향곡 9번 '신세계로부터' 2악장 (Op. 95)","s":"교향곡 9번 '신세계로부터' 2악장","tb":["'신세계로부터'"],"tc":["'신세계로부터'"],"lf":"'신세계로부터'","ls":"'신세계로부터'","lq":"'신세계로부터'","vr":null,"g":["sym"],"ky":["신세계로부터"],"kn":[],"kd":["'신세계로부터'"],"r":1},{"n":31,"c":"이자이","t":"바이올린과 피아노를 위한 슬픔의 시 (Op. 12)","s":"바이올린과 피아노를 위한 슬픔의 시","tb":["바이올린과 피아노를 위한 슬픔의 시"],"tc":["바이올린과 피아노를 위한 슬픔의 시"],"lf":"바이올린과 피아노를 위한 슬픔의 시","ls":"바이올린과 피아노를 위한 슬픔의 시","lq":null,"vr":null,"g":["vn","chamber"],"ky":[["바이올린","피아노","슬픔의시"]],"kn":[],"kd":["바이올린과 피아노를 위한 슬픔의 시"],"r":1},{"n":32,"c":"푸치니","t":"오페라 '투란도트' 중 '공주는 잠 못 이루고'","s":"오페라 '투란도트' 중 '공주는 잠 못 이루고'","tb":["'투란도트' 중 '공주는 잠 못 이루고'","'공주는 잠 못 이루고'"],"tc":["'투란도트' 중 '공주는 잠 못 이루고'","'공주는 잠 못 이루고'"],"lf":"'투란도트' 중 '공주는 잠 못 이루고'","ls":"'투란도트' 중 '공주는 잠 못 이루고'","lq":"'공주는 잠 못 이루고'","vr":null,"g":["opera","aria","vocal"],"ky":["공주는잠못이루고"],"kn":[],"kd":["'공주는 잠 못 이루고'"],"r":1},{"n":33,"c":"드뷔시","t":"두 개의 아라베스크 중 1번","s":"두 개의 아라베스크 중 1번","tb":["두 개의 아라베스크 중 1번","두 개의 아라베스크"],"tc":["두 개의 아라베스크 중 1번","두 개의 아라베스크"],"lf":"두 개의 아라베스크 중 1번","ls":"두 개의 아라베스크","lq":null,"vr":null,"g":["pno","french"],"ky":["두개의아라베스크"],"kn":[],"kd":["두 개의 아라베스크"],"r":0},{"n":34,"c":"드뷔시","t":"관현악곡 '목신의 오후의 전주곡'","s":"관현악곡 '목신의 오후의 전주곡'","tb":["'목신의 오후의 전주곡'"],"tc":["'목신의 오후의 전주곡'"],"lf":"'목신의 오후의 전주곡'","ls":"'목신의 오후의 전주곡'","lq":"'목신의 오후의 전주곡'","vr":null,"g":["tone","orch","french"],"ky":["목신의오후의전주곡"],"kn":[],"kd":["'목신의 오후의 전주곡'"],"r":1},{"n":35,"c":"마스카니","t":"오페라 '까발레리아 루스티카나' 간주곡","s":"오페라 '까발레리아 루스티카나' 간주곡","tb":["'까발레리아 루스티카나' 간주곡","'까발레리아 루스티카나'"],"tc":["'까발레리아 루스티카나' 간주곡","'까발레리아 루스티카나'"],"lf":"'까발레리아 루스티카나' 간주곡","ls":"'까발레리아 루스티카나' 간주곡","lq":"'까발레리아 루스티카나'","vr":"'까발레리아 루스티카나' 서곡","g":["opera","orch","intermezzo"],"ky":["까발레리아루스티카나","카발레리아루스티카나"],"kn":["서곡"],"kd":["'까발레리아 루스티카나' (간주곡)"],"r":0},{"n":36,"c":"리하르트 슈트라우스","t":"교향시 '차라투스트라는 이렇게 말했다' 도입부","s":"교향시 '차라투스트라는 이렇게 말했다' 도입부","tb":["'차라투스트라는 이렇게 말했다' 도입부","'차라투스트라는 이렇게 말했다'"],"tc":["'차라투스트라는 이렇게 말했다' 도입부","'차라투스트라는 이렇게 말했다'"],"lf":"'차라투스트라는 이렇게 말했다' 도입부","ls":"'차라투스트라는 이렇게 말했다' 도입부","lq":"'차라투스트라는 이렇게 말했다'","vr":"'차라투스트라는 이렇게 말했다' 서곡","g":["tone","orch"],"ky":["차라투스트라는이렇게말했다"],"kn":["서곡"],"kd":["'차라투스트라는 이렇게 말했다' (도입부)"],"r":1},{"n":37,"c":"에릭 사티","t":"짐노페디 1번","s":"짐노페디 1번","tb":["짐노페디 1번","짐노페디"],"tc":["짐노페디 1번","짐노페디"],"lf":"짐노페디 1번","ls":"짐노페디","lq":null,"vr":null,"g":["pno","french"],"ky":["짐노페디"],"kn":[],"kd":["짐노페디"],"r":0},{"n":38,"c":"라흐마니노프","t":"피아노 협주곡 2번 C단조 2악장 (Op. 18)","s":"피아노 협주곡 2번 C단조 2악장","tb":["피아노 협주곡 2번 C단조 2악장","피아노 협주곡"],"tc":["피아노 협주곡 2번 C단조 2악장","피아노 협주곡"],"lf":"피아노 협주곡 2번 C단조 2악장","ls":"피아노 협주곡","lq":null,"vr":null,"g":["conc","pnoconc"],"ky":["피아노협주곡"],"kn":["1번"],"kd":["피아노 협주곡 (1번이 아님)"],"r":1},{"n":39,"c":"쇤베르크","t":"'달에 홀린 피에로' 중 (Op. 21)","s":"'달에 홀린 피에로'","tb":["'달에 홀린 피에로'"],"tc":["'달에 홀린 피에로'"],"lf":"'달에 홀린 피에로'","ls":"'달에 홀린 피에로'","lq":"'달에 홀린 피에로'","vr":null,"g":["vocal","modern"],"ky":["달에홀린피에로","달에홀린삐에로"],"kn":[],"kd":["'달에 홀린 피에로'"],"r":0},{"n":40,"c":"라벨","t":"관현악곡 '볼레로'","s":"관현악곡 '볼레로'","tb":["'볼레로'"],"tc":["'볼레로'"],"lf":"'볼레로'","ls":"'볼레로'","lq":"'볼레로'","vr":null,"g":["orch","dance","french"],"ky":["볼레로"],"kn":[],"kd":["'볼레로'"],"r":1},{"n":41,"c":"크라이슬러","t":"바이올린 소품 '사랑의 슬픔'","s":"바이올린 소품 '사랑의 슬픔'","tb":["'사랑의 슬픔'"],"tc":["'사랑의 슬픔'"],"lf":"'사랑의 슬픔'","ls":"'사랑의 슬픔'","lq":"'사랑의 슬픔'","vr":null,"g":["vn","salon"],"ky":["사랑의슬픔"],"kn":[],"kd":["'사랑의 슬픔'"],"r":0},{"n":42,"c":"바르톡","t":"루마니아 민속 춤곡 (피아노 원곡 버전)","s":"루마니아 민속 춤곡","tb":["루마니아 민속 춤곡"],"tc":["루마니아 민속 춤곡"],"lf":"루마니아 민속 춤곡","ls":"루마니아 민속 춤곡","lq":null,"vr":null,"g":["pno","dance","folk"],"ky":["루마니아민속춤곡"],"kn":[],"kd":["루마니아 민속 춤곡"],"r":1},{"n":43,"c":"스트라빈스키","t":"발레음악 '페트루슈카' 중 1악장 '러시아 춤'","s":"발레음악 '페트루슈카' 중 1악장 '러시아 춤'","tb":["'페트루슈카' 중 '러시아 춤'","'러시아 춤'"],"tc":["'페트루슈카' 중 '러시아 춤'","'러시아 춤'"],"lf":"'페트루슈카' 중 '러시아 춤'","ls":"'페트루슈카' 중 '러시아 춤'","lq":"'러시아 춤'","vr":null,"g":["ballet","orch","dance"],"ky":["러시아춤"],"kn":[],"kd":["'러시아 춤'"],"r":0},{"n":44,"c":"프로코피예프","t":"발레음악 '로미오와 줄리엣' 중 '기사의 춤'","s":"발레음악 '로미오와 줄리엣' 중 '기사의 춤'","tb":["'로미오와 줄리엣' 중 '기사의 춤'","'기사의 춤'"],"tc":["'로미오와 줄리엣' 중 '기사의 춤'","'기사의 춤'"],"lf":"'로미오와 줄리엣' 중 '기사의 춤'","ls":"'로미오와 줄리엣' 중 '기사의 춤'","lq":"'기사의 춤'","vr":null,"g":["ballet","orch","dance"],"ky":["기사의춤"],"kn":[],"kd":["'기사의 춤'"],"r":1},{"n":45,"c":"하차투리안","t":"발레음악 '가야네' 중 '칼의 춤'","s":"발레음악 '가야네' 중 '칼의 춤'","tb":["'가야네' 중 '칼의 춤'","'칼의 춤'"],"tc":["'가야네' 중 '칼의 춤'","'칼의 춤'"],"lf":"'가야네' 중 '칼의 춤'","ls":"'가야네' 중 '칼의 춤'","lq":"'칼의 춤'","vr":null,"g":["ballet","orch","dance"],"ky":["칼의춤"],"kn":[],"kd":["'칼의 춤'"],"r":0},{"n":46,"c":"코플랜드","t":"관현악곡 '엘 살롱 멕시코'","s":"관현악곡 '엘 살롱 멕시코'","tb":["'엘 살롱 멕시코'"],"tc":["'엘 살롱 멕시코'"],"lf":"'엘 살롱 멕시코'","ls":"'엘 살롱 멕시코'","lq":"'엘 살롱 멕시코'","vr":null,"g":["orch","dance","american"],"ky":["엘살롱멕시코"],"kn":[],"kd":["'엘 살롱 멕시코'"],"r":1},{"n":47,"c":"아르보 페르트","t":"'거울 속의 거울'","s":"'거울 속의 거울'","tb":["'거울 속의 거울'"],"tc":["'거울 속의 거울'"],"lf":"'거울 속의 거울'","ls":"'거울 속의 거울'","lq":"'거울 속의 거울'","vr":null,"g":["minimal","chamber"],"ky":["거울속의거울"],"kn":[],"kd":["'거울 속의 거울'"],"r":1},{"n":48,"c":"스티브 라이히","t":"나고야 마림바","s":"나고야 마림바","tb":["나고야 마림바"],"tc":["나고야 마림바"],"lf":"나고야 마림바","ls":"나고야 마림바","lq":null,"vr":null,"g":["minimal","perc"],"ky":["나고야마림바"],"kn":[],"kd":["나고야 마림바"],"r":0},{"n":49,"c":"필립 글래스","t":"오페라 '해변의 아인슈타인' 중 'Knee Play 5'","s":"오페라 '해변의 아인슈타인' 중 'Knee Play 5'","tb":["'해변의 아인슈타인' 중 'Knee Play 5'","'Knee Play 5'"],"tc":["'해변의 아인슈타인' 중 'Knee Play 5'","'Knee Play 5'"],"lf":"'해변의 아인슈타인' 중 'Knee Play 5'","ls":"'해변의 아인슈타인' 중 'Knee Play 5'","lq":"'Knee Play 5'","vr":null,"g":["minimal","vocal","opera"],"ky":["kneeplay"],"kn":[],"kd":["'Knee Play 5'"],"r":1},{"n":50,"c":"존 애덤스","t":"관현악곡 '질주 속 짧은 여행'","s":"관현악곡 '질주 속 짧은 여행'","tb":["'질주 속 짧은 여행'"],"tc":["'질주 속 짧은 여행'"],"lf":"'질주 속 짧은 여행'","ls":"'질주 속 짧은 여행'","lq":"'질주 속 짧은 여행'","vr":null,"g":["minimal","orch","american"],"ky":["질주속짧은여행"],"kn":[],"kd":["'질주 속 짧은 여행'"],"r":0}],"clips":{"1":[{"id":"2363f8818f","k":"c","a":3.0,"b":12.9,"ps":[1,2]},{"id":"94a38998fc","k":"t","a":22.9,"b":32.8,"ps":[]},{"id":"f27e8625a7","k":"t","a":47.6,"b":58.5,"ps":[]}],"2":[{"id":"d2375fce11","k":"c","a":4.6,"b":13.8,"ps":[1,2]},{"id":"b11423f53b","k":"t","a":23.6,"b":33.9,"ps":[]},{"id":"45ab5fe07d","k":"t","a":43.2,"b":53.2,"ps":[]}],"3":[{"id":"e7bb1b10ef","k":"c","a":17.0,"b":27.7,"ps":[1,2]},{"id":"336a5d1f4d","k":"t","a":29.6,"b":39.6,"ps":[]}],"4":[{"id":"c7eb51f1e9","k":"c","a":11.7,"b":21.6,"ps":[2]},{"id":"3c09e52805","k":"t","a":28.8,"b":38.5,"ps":[]},{"id":"de410e04ae","k":"c","a":44.7,"b":55.0,"ps":[1]}],"5":[{"id":"660283f30d","k":"c","a":4.1,"b":14.2,"ps":[1,2]},{"id":"1d600df698","k":"t","a":183.7,"b":193.8,"ps":[]},{"id":"0e728e1eb4","k":"t","a":199.8,"b":210.8,"ps":[]},{"id":"9fc360fb43","k":"t","a":245.0,"b":255.7,"ps":[]},{"id":"0a84e9bebb","k":"t","a":323.8,"b":333.6,"ps":[]}],"6":[{"id":"38b0663aee","k":"c","a":10.1,"b":19.8,"ps":[1,2]},{"id":"9ec6d8398f","k":"t","a":48.2,"b":57.6,"ps":[]},{"id":"f404f3ef8f","k":"t","a":85.5,"b":95.6,"ps":[]},{"id":"7d6a12b22d","k":"t","a":162.3,"b":171.7,"ps":[]},{"id":"313791b3d6","k":"t","a":237.5,"b":246.6,"ps":[]},{"id":"daa08ff951","k":"t","a":313.4,"b":323.4,"ps":[]}],"7":[{"id":"54adcdb5cc","k":"c","a":3.5,"b":12.6,"ps":[2]},{"id":"eaa9d824a9","k":"t","a":17.9,"b":27.3,"ps":[]},{"id":"68fa4e33c3","k":"t","a":32.6,"b":42.0,"ps":[]},{"id":"e328646459","k":"t","a":47.9,"b":58.7,"ps":[]},{"id":"fe61433582","k":"c","a":62.7,"b":72.5,"ps":[1]}],"8":[{"id":"2c0a96bd8d","k":"c","a":2.7,"b":11.9,"ps":[1,2]},{"id":"1ba348e739","k":"t","a":16.2,"b":26.6,"ps":[]},{"id":"45e1e65cef","k":"t","a":34.5,"b":43.5,"ps":[]},{"id":"4b5f9d5154","k":"t","a":52.8,"b":63.8,"ps":[]},{"id":"142a3fa297","k":"t","a":66.7,"b":77.4,"ps":[]}],"9":[{"id":"e3a631c907","k":"c","a":3.0,"b":14.0,"ps":[1,2]},{"id":"eab1650478","k":"t","a":20.6,"b":30.6,"ps":[]},{"id":"99e29c714a","k":"t","a":331.7,"b":341.0,"ps":[]},{"id":"9652176ef7","k":"t","a":347.4,"b":358.1,"ps":[]},{"id":"6f8f41913b","k":"t","a":664.1,"b":673.6,"ps":[]},{"id":"1c2d78cff1","k":"t","a":805.3,"b":815.8,"ps":[]}],"10":[{"id":"1775f157d9","k":"c","a":5.2,"b":15.2,"ps":[2]},{"id":"299dc72f7d","k":"t","a":26.2,"b":36.2,"ps":[]},{"id":"3ecdec907a","k":"t","a":48.2,"b":58.8,"ps":[]},{"id":"291b55d00b","k":"t","a":88.1,"b":98.4,"ps":[]},{"id":"b439afe7be","k":"t","a":123.4,"b":134.0,"ps":[]},{"id":"729b91201a","k":"c","a":172.5,"b":182.7,"ps":[1]}],"11":[{"id":"f53605a4a7","k":"c","a":4.0,"b":13.0,"ps":[2]},{"id":"1b7bb02536","k":"c","a":25.7,"b":34.9,"ps":[1]},{"id":"fae8fa76d9","k":"t","a":40.0,"b":51.0,"ps":[]}],"12":[{"id":"57202e3e99","k":"c","a":2.8,"b":11.8,"ps":[1,2]},{"id":"edd43e6296","k":"t","a":14.2,"b":23.3,"ps":[]}],"13":[{"id":"98fca1c750","k":"c","a":6.7,"b":17.4,"ps":[1,2]},{"id":"64b4509450","k":"t","a":501.7,"b":512.2,"ps":[]},{"id":"3f066c31b8","k":"t","a":805.3,"b":814.9,"ps":[]},{"id":"b6df665f99","k":"t","a":820.9,"b":831.1,"ps":[]},{"id":"0415c6b3c7","k":"t","a":837.1,"b":847.5,"ps":[]},{"id":"3c21149360","k":"t","a":868.4,"b":878.9,"ps":[]}],"14":[{"id":"cff5217d07","k":"c","a":2.5,"b":12.5,"ps":[1,2]}],"15":[{"id":"d83ecadd31","k":"c","a":5.3,"b":16.3,"ps":[1]},{"id":"75141de525","k":"c","a":19.6,"b":29.6,"ps":[2]}],"16":[{"id":"8a054df86f","k":"c","a":35.0,"b":44.6,"ps":[2]},{"id":"3662885462","k":"t","a":59.8,"b":70.5,"ps":[]},{"id":"51f3ff0d25","k":"c","a":110.7,"b":120.9,"ps":[1]},{"id":"d4f2308b89","k":"t","a":417.0,"b":427.0,"ps":[]},{"id":"e2bc650cc6","k":"t","a":439.1,"b":449.4,"ps":[]},{"id":"0980afc44f","k":"t","a":759.4,"b":768.8,"ps":[]}],"17":[{"id":"6b478548a6","k":"c","a":2.7,"b":12.0,"ps":[1,2]}],"18":[{"id":"b43695cb98","k":"c","a":3.0,"b":12.0,"ps":[1,2]},{"id":"8fbe55ce8c","k":"t","a":19.1,"b":28.8,"ps":[]}],"19":[{"id":"95017786f1","k":"c","a":5.3,"b":16.3,"ps":[1,2]},{"id":"101bbf6587","k":"t","a":81.2,"b":91.3,"ps":[]},{"id":"8c8fb2923c","k":"t","a":133.1,"b":143.6,"ps":[]}],"20":[{"id":"55e2e9e94e","k":"c","a":1.7,"b":12.7,"ps":[1,2]},{"id":"82789dd80e","k":"t","a":15.7,"b":26.3,"ps":[]},{"id":"501ae5fb0d","k":"t","a":28.6,"b":39.6,"ps":[]}],"21":[{"id":"ee08b8a002","k":"c","a":4.9,"b":13.9,"ps":[1,2]},{"id":"fb3c37bc54","k":"t","a":18.8,"b":28.6,"ps":[]},{"id":"770d87dea2","k":"t","a":32.7,"b":42.6,"ps":[]},{"id":"8dfbb465f2","k":"t","a":46.4,"b":55.6,"ps":[]},{"id":"36bdd11f97","k":"t","a":59.0,"b":68.0,"ps":[]}],"22":[{"id":"f34ea28539","k":"c","a":3.8,"b":13.2,"ps":[1]},{"id":"60794cc85d","k":"c","a":23.2,"b":33.2,"ps":[2]},{"id":"e1c3842029","k":"t","a":53.1,"b":63.4,"ps":[]},{"id":"5272caa13c","k":"t","a":65.5,"b":75.4,"ps":[]},{"id":"8c6a1b3c3c","k":"t","a":82.0,"b":92.0,"ps":[]}],"23":[{"id":"37e3f53127","k":"t","a":14.2,"b":24.7,"ps":[]},{"id":"2890d741b1","k":"t","a":35.5,"b":45.5,"ps":[]},{"id":"50332fefb0","k":"c","a":57.5,"b":66.9,"ps":[1]},{"id":"1776b3999a","k":"t","a":74.5,"b":84.0,"ps":[]},{"id":"b21784db08","k":"c","a":99.1,"b":109.2,"ps":[2]},{"id":"ef0cd04f7d","k":"t","a":125.7,"b":135.8,"ps":[]}],"24":[{"id":"1ee697b270","k":"c","a":2.8,"b":13.0,"ps":[2]},{"id":"c0069177ef","k":"t","a":22.2,"b":31.7,"ps":[]},{"id":"c7f395a408","k":"t","a":41.2,"b":50.8,"ps":[]},{"id":"3216d0b466","k":"t","a":60.8,"b":70.8,"ps":[]},{"id":"d3855df431","k":"c","a":79.8,"b":89.4,"ps":[1]},{"id":"3fd6d440e2","k":"t","a":101.2,"b":112.0,"ps":[]}],"25":[{"id":"38c34aff00","k":"t","a":13.6,"b":23.3,"ps":[]},{"id":"6366a94565","k":"t","a":28.7,"b":37.8,"ps":[]},{"id":"a1f08e89b3","k":"c","a":42.9,"b":52.2,"ps":[2]},{"id":"29f2cc9c84","k":"c","a":65.9,"b":74.9,"ps":[2]},{"id":"9c7729a33a","k":"t","a":91.6,"b":101.2,"ps":[]},{"id":"b57e993ca8","k":"c","a":131.8,"b":142.8,"ps":[1]}],"26":[{"id":"3cc58136ee","k":"c","a":4.0,"b":14.0,"ps":[1,2]},{"id":"ba357705ea","k":"t","a":18.1,"b":28.6,"ps":[]},{"id":"0b8caaa137","k":"t","a":31.6,"b":41.6,"ps":[]}],"27":[{"id":"567f2ad141","k":"c","a":6.4,"b":16.3,"ps":[1,2]},{"id":"f0187de0ff","k":"t","a":28.9,"b":39.9,"ps":[]},{"id":"eb8c5df8ed","k":"t","a":51.7,"b":61.6,"ps":[]}],"28":[{"id":"c159bf3cd4","k":"t","a":76.3,"b":85.9,"ps":[]},{"id":"a6dc23a0c8","k":"t","a":115.8,"b":125.2,"ps":[]},{"id":"4c80517ef2","k":"t","a":155.9,"b":166.4,"ps":[]},{"id":"748de974d4","k":"c","a":319.6,"b":329.0,"ps":[2]},{"id":"8f3fda4615","k":"c","a":330.1,"b":340.0,"ps":[1]},{"id":"0e8c4fadf7","k":"t","a":623.9,"b":633.8,"ps":[]}],"29":[{"id":"e9966a5873","k":"c","a":3.4,"b":13.4,"ps":[1,2]},{"id":"3f38337680","k":"t","a":32.4,"b":42.2,"ps":[]},{"id":"549fbd964e","k":"t","a":61.4,"b":70.4,"ps":[]},{"id":"74a9d63940","k":"t","a":134.9,"b":145.4,"ps":[]},{"id":"791831d514","k":"t","a":150.6,"b":160.6,"ps":[]},{"id":"f8ebf4748c","k":"t","a":165.8,"b":176.1,"ps":[]}],"30":[{"id":"7390350e16","k":"t","a":6.8,"b":16.3,"ps":[]},{"id":"8ccf8bf331","k":"t","a":20.3,"b":31.3,"ps":[]},{"id":"a9bc584cf3","k":"c","a":35.2,"b":45.7,"ps":[1]},{"id":"e39494613a","k":"c","a":53.6,"b":64.6,"ps":[2]},{"id":"9a92d29da3","k":"t","a":76.5,"b":86.7,"ps":[]},{"id":"31ecf16b1d","k":"t","a":93.3,"b":103.4,"ps":[]}],"31":[{"id":"a0bb4b238d","k":"c","a":6.5,"b":17.5,"ps":[2]},{"id":"0a41464b4c","k":"c","a":16.7,"b":27.3,"ps":[1]},{"id":"e5544a48e3","k":"t","a":64.1,"b":73.1,"ps":[]},{"id":"eefbafb770","k":"t","a":112.0,"b":122.3,"ps":[]},{"id":"2f58a041c1","k":"t","a":532.9,"b":543.2,"ps":[]},{"id":"66917d53ca","k":"t","a":566.6,"b":577.1,"ps":[]}],"32":[{"id":"f913f04111","k":"c","a":4.5,"b":14.3,"ps":[1,2]},{"id":"ddaf304a5a","k":"t","a":49.5,"b":59.8,"ps":[]},{"id":"1301665c65","k":"t","a":95.3,"b":104.9,"ps":[]},{"id":"a51cf09c41","k":"t","a":139.8,"b":150.3,"ps":[]},{"id":"812c736818","k":"t","a":162.2,"b":172.3,"ps":[]},{"id":"44bbdd180c","k":"t","a":185.2,"b":195.3,"ps":[]}],"33":[{"id":"bed3449878","k":"c","a":2.3,"b":11.4,"ps":[1,2]},{"id":"4e184dbd99","k":"t","a":28.0,"b":38.8,"ps":[]}],"34":[{"id":"285371add9","k":"c","a":8.4,"b":18.9,"ps":[1,2]},{"id":"918e88f4b5","k":"t","a":27.8,"b":38.8,"ps":[]},{"id":"13c63f8179","k":"t","a":66.8,"b":75.8,"ps":[]},{"id":"dbd735c9bc","k":"t","a":124.3,"b":134.7,"ps":[]},{"id":"8e366524b9","k":"t","a":459.7,"b":469.7,"ps":[]},{"id":"f3763bac9d","k":"t","a":573.2,"b":583.6,"ps":[]}],"35":[{"id":"f0f3eae593","k":"c","a":1.5,"b":12.2,"ps":[1,2]},{"id":"2224763300","k":"t","a":18.1,"b":28.5,"ps":[]},{"id":"c555d1e745","k":"c","a":37.9,"b":48.1,"ps":[2]}],"36":[{"id":"a0582a4629","k":"c","a":10.4,"b":20.4,"ps":[1,2]},{"id":"45f0c0c756","k":"t","a":30.6,"b":40.6,"ps":[]},{"id":"def014efef","k":"t","a":49.5,"b":60.0,"ps":[]},{"id":"8c4bcd42f7","k":"t","a":68.1,"b":77.9,"ps":[]},{"id":"7ed9cb7cae","k":"t","a":87.8,"b":97.8,"ps":[]}],"37":[{"id":"1ba91fc62e","k":"c","a":3.0,"b":12.4,"ps":[1,2]},{"id":"9135a78e16","k":"t","a":25.4,"b":35.6,"ps":[]},{"id":"ccbb9261e0","k":"t","a":46.4,"b":56.5,"ps":[]},{"id":"80c1136db7","k":"t","a":62.1,"b":72.8,"ps":[]},{"id":"0384ae732f","k":"t","a":76.8,"b":87.8,"ps":[]}],"38":[{"id":"559d8d99cf","k":"t","a":10.2,"b":21.2,"ps":[]},{"id":"98f95f2e7c","k":"t","a":77.1,"b":88.1,"ps":[]},{"id":"fd0f51ebfa","k":"c","a":145.4,"b":154.4,"ps":[1]},{"id":"27563527e6","k":"c","a":172.9,"b":183.9,"ps":[2]},{"id":"c0ef659bbd","k":"t","a":522.9,"b":532.1,"ps":[]},{"id":"0f20d5e06a","k":"t","a":560.4,"b":570.9,"ps":[]}],"39":[{"id":"0ecd6b75b6","k":"c","a":2.3,"b":13.0,"ps":[1,2]},{"id":"e1bdbcf830","k":"t","a":18.9,"b":28.4,"ps":[]},{"id":"cb6654fab3","k":"t","a":34.8,"b":45.4,"ps":[]}],"40":[{"id":"40499b1f63","k":"c","a":6.0,"b":15.1,"ps":[1]},{"id":"da7f50c349","k":"t","a":63.7,"b":73.3,"ps":[]},{"id":"2d01286e04","k":"t","a":125.3,"b":136.0,"ps":[]},{"id":"0f28a94950","k":"c","a":243.7,"b":253.4,"ps":[2]},{"id":"eaf1ad5b2f","k":"t","a":763.0,"b":773.3,"ps":[]},{"id":"b3e41adea3","k":"t","a":875.3,"b":886.1,"ps":[]}],"41":[{"id":"85440dca24","k":"c","a":3.0,"b":12.8,"ps":[1,2]},{"id":"5d7ff4011a","k":"t","a":35.2,"b":45.3,"ps":[]}],"42":[{"id":"96c0de181c","k":"c","a":4.1,"b":15.0,"ps":[1,2]},{"id":"1ee8571272","k":"t","a":86.6,"b":96.5,"ps":[]},{"id":"80578167eb","k":"t","a":171.2,"b":182.2,"ps":[]},{"id":"cfb7ce3f37","k":"t","a":253.8,"b":263.8,"ps":[]},{"id":"4cd313d1c2","k":"t","a":286.9,"b":296.5,"ps":[]},{"id":"9cd3ef26e2","k":"t","a":320.1,"b":331.1,"ps":[]}],"43":[{"id":"f8c1985112","k":"c","a":3.4,"b":12.6,"ps":[1,2]},{"id":"a9a38fd1bf","k":"t","a":21.0,"b":31.5,"ps":[]},{"id":"891c011143","k":"t","a":39.0,"b":50.0,"ps":[]}],"44":[{"id":"e7b9d754bf","k":"c","a":6.2,"b":16.2,"ps":[1,2]},{"id":"bcc2d4b614","k":"t","a":28.6,"b":38.1,"ps":[]},{"id":"ffbe46ae24","k":"t","a":50.8,"b":60.9,"ps":[]},{"id":"55d6ccb253","k":"t","a":73.1,"b":82.4,"ps":[]},{"id":"10d91fc8f8","k":"t","a":94.8,"b":105.6,"ps":[]}],"45":[{"id":"3eccaa8013","k":"c","a":2.9,"b":12.6,"ps":[2]},{"id":"a218a32900","k":"t","a":18.6,"b":28.7,"ps":[]},{"id":"f48e0bde5d","k":"c","a":33.8,"b":44.2,"ps":[1]}],"46":[{"id":"3a6ed51767","k":"c","a":10.4,"b":20.7,"ps":[1]},{"id":"58896cf7fe","k":"t","a":30.8,"b":41.5,"ps":[]},{"id":"179c9251c8","k":"t","a":52.9,"b":62.7,"ps":[]},{"id":"e18dbd91c2","k":"t","a":66.5,"b":75.8,"ps":[]},{"id":"bd049d693e","k":"t","a":90.9,"b":101.8,"ps":[]},{"id":"55efb19564","k":"c","a":122.7,"b":131.9,"ps":[2]}],"47":[{"id":"26a1cc58d4","k":"t","a":3.0,"b":12.8,"ps":[]},{"id":"18ac1c5f5a","k":"c","a":19.5,"b":29.4,"ps":[1,2]},{"id":"79cb825b0e","k":"t","a":35.4,"b":46.1,"ps":[]},{"id":"1776e26e2d","k":"t","a":51.4,"b":61.4,"ps":[]},{"id":"e8ec218252","k":"t","a":68.9,"b":78.1,"ps":[]},{"id":"5901edc382","k":"t","a":84.0,"b":93.8,"ps":[]}],"48":[{"id":"c9ee7509fb","k":"c","a":1.1,"b":11.2,"ps":[1]},{"id":"5feb39c601","k":"c","a":16.3,"b":26.0,"ps":[2]},{"id":"879d82b312","k":"t","a":30.5,"b":40.5,"ps":[]}],"49":[{"id":"0f77c379e1","k":"c","a":2.1,"b":12.1,"ps":[1]},{"id":"668908dd1a","k":"t","a":20.3,"b":30.6,"ps":[]},{"id":"51c98b2767","k":"t","a":37.7,"b":48.0,"ps":[]},{"id":"d587f4a2bd","k":"t","a":56.8,"b":67.0,"ps":[]},{"id":"c4a793d342","k":"t","a":74.9,"b":85.0,"ps":[]},{"id":"3025128958","k":"c","a":149.2,"b":159.4,"ps":[2]}],"50":[{"id":"841802b70c","k":"c","a":3.4,"b":13.3,"ps":[1,2]},{"id":"f0fa2090ce","k":"t","a":17.5,"b":27.7,"ps":[]},{"id":"e8d0fc1629","k":"t","a":31.9,"b":41.7,"ps":[]},{"id":"0cc159e198","k":"t","a":45.7,"b":55.9,"ps":[]},{"id":"03440e2962","k":"t","a":59.7,"b":69.8,"ps":[]}]},"extra":{"라모":{"pos":3,"g":["baroque","opera","kb"]},"프로베르거":{"pos":1,"g":["baroque","kb"]},"보로딘":{"pos":28,"g":["orch","dance","opera"]},"피치니":{"pos":32,"g":["opera"]},"마스네":{"pos":35,"g":["opera","orch","intermezzo","vn"]},"요한 슈트라우스":{"pos":36,"g":["orch","dance"]},"라로":{"pos":40,"g":["vn","orch"]},"크로이처":{"pos":41,"g":["vn"]},"바르톨리":{"pos":42,"g":["vocal","opera","baroque"]},"스크랴빈":{"pos":43,"g":["pno","orch","modern"]},"필립 스파크":{"pos":49,"g":["orch","american"]},"존 케이지":{"pos":49,"g":["modern","minimal"]},"존 윌리엄스":{"pos":50,"g":["orch","american"]},"스메나타":{"pos":25,"g":["tone","orch"],"fake":1},"무소그르스키":{"pos":28,"g":["suite","orch","pno"],"fake":1},"라니마흐노프":{"pos":38,"g":["conc","pnoconc"],"fake":1},"하투차리안":{"pos":45,"g":["ballet","orch","dance"],"fake":1},"아보르 페르트":{"pos":47,"g":["minimal","chamber"],"fake":1},"아르보 페트르":{"pos":47,"g":["minimal","chamber"],"fake":1},"스티브 라히이":{"pos":48,"g":["minimal","perc"],"fake":1}},"look":{"스메타나":["스메나타"],"무소르그스키":["무소그르스키"],"드보르작":["보로딘"],"마스카니":["마스네"],"리하르트 슈트라우스":["요한 슈트라우스"],"라흐마니노프":["라니마흐노프"],"푸치니":["피치니"],"라벨":["라로","라모"],"크라이슬러":["크로이처"],"바르톡":["바르톨리"],"스트라빈스키":["스크랴빈"],"프로코피예프":["프로베르거"],"하차투리안":["하투차리안"],"아르보 페르트":["아보르 페르트","아르보 페트르"],"스티브 라이히":["스티브 라히이"],"필립 글래스":["필립 스파크"],"존 애덤스":["존 케이지","존 윌리엄스"]},"simx":[["슈만","슈베르트"],["드뷔시","드보르작"],["파가니니","피치니"],["라로","라모"],["존 케이지","존 윌리엄스"],["아보르 페르트","아르보 페트르"]],"cv":{"바흐":["요한세바스티안바흐","js바흐"],"하이든":["요제프하이든","프란츠요제프하이든"],"모차르트":["볼프강아마데우스모차르트","아마데우스모차르트"],"베토벤":["루트비히판베토벤","루드비히판베토벤"],"파가니니":["니콜로파가니니"],"슈베르트":["프란츠슈베르트"],"멘델스존":["펠릭스멘델스존","멘델스존바르톨디"],"쇼팽":["프레데리크쇼팽","프레데릭쇼팽"],"슈만":["로베르트슈만"],"리스트":["프란츠리스트"],"바그너":["리하르트바그너"],"베르디":["주세페베르디"],"스메타나":["베드르지흐스메타나"],"브람스":["요하네스브람스"],"비제":["조르주비제"],"무소르그스키":["무소륵스키","무소르크스키","모데스트무소르그스키"],"차이코프스키":["차이콥스키","표트르차이코프스키"],"드보르작":["드보르자크","안토닌드보르작"],"이자이":["외젠이자이","이사이"],"푸치니":["자코모푸치니"],"드뷔시":["클로드드뷔시","드비시","드뷔쉬"],"마스카니":["피에트로마스카니"],"리하르트 슈트라우스":["슈트라우스","스트라우스","r슈트라우스","리하르트스트라우스"],"에릭 사티":["사티","에리크사티"],"라흐마니노프":["세르게이라흐마니노프"],"쇤베르크":["쇤베르그","쉰베르크","아르놀트쇤베르크"],"라벨":["모리스라벨"],"크라이슬러":["프리츠크라이슬러"],"바르톡":["바르토크","버르토크","벨라바르톡"],"스트라빈스키":["이고르스트라빈스키"],"프로코피예프":["프로코피에프","프로코피예브"],"하차투리안":["하차투랸","카차투리안","아람하차투리안"],"코플랜드":["코플란드","에런코플랜드","아론코플랜드"],"아르보 페르트":["페르트","패르트","아르보패르트"],"스티브 라이히":["라이히"],"필립 글래스":["글래스","글라스","필립글라스"],"존 애덤스":["애덤스","아담스","존아담스"]}}</script>
+<script>
+(function(){
+'use strict';
+var DATA=JSON.parse(document.getElementById('quiz-data').textContent);
+var PIECES=DATA.pieces, CLIPS=DATA.clips, PBY={}, ALL=[], COMPOSERS=[], COMP_POS={}, DV=DATA.v||1;
+PIECES.forEach(function(p){PBY[p.n]=p; ALL.push(p.n); if(!COMP_POS[p.c]){COMP_POS[p.c]=[]; COMPOSERS.push(p.c);} COMP_POS[p.c].push(p.n);});
+var EXTRA=DATA.extra||{}, CV=DATA.cv||{};
+var ALLC=COMPOSERS.concat(Object.keys(EXTRA).filter(function(c){return !COMP_POS[c];}));
+var MN=String.fromCharCode(77,97,115,116,101,114), MNU=MN.toUpperCase();
+var LS_STATE='mq-listen-quiz-state-v1', LS_UI='mq-listen-quiz-ui-v1';
+var QT={composer:'들려주는 음악의 작곡가를 고르세요.',title:'들려주는 음악의 제목을 고르세요.',pair:'들려주는 음악의 작곡가와 제목이 제대로 연결된 것을 고르세요.'};
+var ICON={
+  play:'<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  stop:'<svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg>',
+  lock:'<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5A1.5 1.5 0 0 1 11.5 15h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg>',
+  check:'<svg class="ok-mark" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M6.4 11.6 3 8.2l1.1-1.1 2.3 2.3 5.5-5.5L13 5z"/></svg>'
+};
+
+/* ---------- helpers */
+function $(s,r){return (r||document).querySelector(s);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function rnd(n){return Math.floor(Math.random()*n);}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=rnd(i+1), t=a[i]; a[i]=a[j]; a[j]=t;} return a;}
+function wpick(w){var tot=0,i; for(i=0;i<w.length;i++) tot+=w[i]; var r=Math.random()*tot; for(i=0;i<w.length;i++){r-=w[i]; if(r<=0) return i;} return w.length-1;}
+function mmss(t){t=Math.max(0,t||0); var m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+(s<10?'0':'')+s;}
+function pad2(n){return (n<10?'0':'')+n;}
+function keysNum(o){return Object.keys(o).map(Number).sort(function(a,b){return a-b;});}
+function dateK(ts){var d=new Date(ts); return (d.getMonth()+1)+'월 '+d.getDate()+'일';}
+function nlen(s){return String(s).replace(/[\s.]/g,'').length;}
+function norm(s){return String(s==null?'':s).toLowerCase().replace(/♭/g,'b').replace(/♯/g,'#').replace(/[\s'"‘’“”`´·.,!?:;()\[\]{}<>「」『』〈〉《》\-–—_~\/\\|*]/g,'');}
+
+/* ---------- composers: list names, names that are only ever wrong options, eras and genres */
+var LOOK=DATA.look||{}, SIMP={};
+function addSim(a,b){ SIMP[a+'|'+b]=1; SIMP[b+'|'+a]=1; }
+(DATA.simx||[]).forEach(function(pr){ addSim(pr[0],pr[1]); });
+Object.keys(LOOK).forEach(function(a){ (LOOK[a]||[]).forEach(function(b){ addSim(a,b); }); });
+function isListed(c){return !!COMP_POS[c];}
+function isFake(c){return !!(EXTRA[c]&&EXTRA[c].fake);}
+function lookOf(c){ return (LOOK[c]||[]).filter(function(x){ return !!EXTRA[x]; }); }
+function nameParts(c){ var t=String(c).split(' '); return {g:t.length>1?t[0]:'', s:t[t.length-1]}; }
+var SIMC={};
+// names that look alike never share a question
+function simC(a,b){
+  var k=a+'|'+b; if(k in SIMC) return SIMC[k];
+  var r;
+  if(a===b||SIMP[k]) r=true;
+  else { var A=nameParts(a), B=nameParts(b); r=(!!A.g&&A.g===B.g)||A.s===B.s||(A.s.charAt(0)===B.s.charAt(0)&&Math.abs(A.s.length-B.s.length)<=1); }
+  SIMC[k]=r; return r;
+}
+function clashC(c,list){ for(var i=0;i<list.length;i++){ if(simC(c,list[i])) return true; } return false; }
+function posOf(c){return isListed(c)?COMP_POS[c]:[EXTRA[c]?EXTRA[c].pos:25];}
+function compDist(c,n){ var d=99, l=posOf(c); for(var i=0;i<l.length;i++) d=Math.min(d,Math.abs(l[i]-n)); return d; }
+var CTAG={};
+ALLC.forEach(function(c){ var t={}; if(isListed(c)) COMP_POS[c].forEach(function(n){ (PBY[n].g||[]).forEach(function(g){t[g]=1;}); }); else ((EXTRA[c]||{}).g||[]).forEach(function(g){t[g]=1;}); CTAG[c]=t; });
+function ovC(c,P){ var t=CTAG[c]||{}, k=0; (P.g||[]).forEach(function(g){ if(t[g]) k++; }); return k; }
+function ovP(Q,P){ var s={}, k=0; (Q.g||[]).forEach(function(g){s[g]=1;}); (P.g||[]).forEach(function(g){ if(s[g]) k++; }); return k; }
+function prox(d){ return d<=3?4:(d<=6?3:(d<=10?1.6:(d<=16?0.7:0.05))); }
+function pickStyle(){ var r=Math.random(); return r<0.3?'F':(r<0.6?'S':'Q'); }
+// option labels follow the rules for official titles: F the full title, S without number/key/movement (or both quoted parts of 'A' 중 'B'), Q the quoted part
+function labP(P,style){ if(style==='Q') return P.lq||P.ls||P.lf; if(style==='S') return P.ls||P.lf; return P.lf; }
+function labsOf(P,style){ var u=[]; [labP(P,style),P.lf,P.ls,P.lq].forEach(function(x){ if(x&&u.indexOf(x)<0) u.push(x); }); return u; }
+var GENERIC=/^(교향곡|피아노 협주곡|오보에 협주곡|클라리넷 협주곡|트럼펫 협주곡|녹턴|위안|칸타타)/;
+function isGeneric(t){ return t.indexOf("'")<0&&GENERIC.test(t); }
+function labNG(P,style){ var t=labP(P,style); return isGeneric(t)?null:t; }
+function plabels(P){ var out=[]; (P.tb||[]).concat(P.tc||[],[P.s,P.t],P.ta||[]).forEach(function(x){ var n=norm(x); if(n&&out.indexOf(n)<0) out.push(n); }); return out; }
+function wPiece(P,Q){ var d=Math.abs(Q.n-P.n); return 0.12+(Q.c===P.c?2.5:0)+1.2*ovP(Q,P)+(d<=6?1.2:(d<=12?0.6:0)); }
+function wComp(c,P){ var w=(isListed(c)?1:0.35)*prox(compDist(c,P.n)), k=ovC(c,P); if(k>=2) w*=2.2; else if(k===1) w*=1.6; return w; }
+// titles that look alike never share a question either: same wording apart from numbers, one inside the other, or a shared distinctive word
+var TSTOP={};
+'교향곡 협주곡 피아노 바이올린 첼로 플루트 소나타 가곡 오페라 오페라발레 모음곡 전주곡 교향시 연가곡 오라토리오 관현악곡 관현악 현악 중주 칸타타 변주곡 소품 버전 악장 도입부 간주곡 서곡 메인 타이틀 위한 의한 중 곡 두 개 다섯'.split(' ').forEach(function(w){ TSTOP[w]=1; });
+var TINFO={}, TSIM={};
+function tinfo(t){
+  if(TINFO[t]) return TINFO[t];
+  var toks=String(t).replace(/['‘’"()]/g,' ').split(/\s+/).map(function(w){ return w.replace(/(의|과|와|을|를|에)$/,''); })
+    .filter(function(w){ return w&&!TSTOP[w]&&!/\d/.test(w)&&!/(장조|단조)$/.test(w)&&!/^op\.?$/i.test(w); });
+  var core=norm(String(t).replace(/[A-G][♭#b]?(장조|단조)/g,'').replace(/\d+(번|악장|명)?/g,''));
+  return (TINFO[t]={c:core,k:toks,last:toks.length?toks[toks.length-1]:''});
+}
+function tsim(a,b){
+  var key=a+'\u0001'+b; if(key in TSIM) return TSIM[key];
+  var A=tinfo(a), B=tinfo(b), r=false, i;
+  if(A.c===B.c||(A.c&&B.c&&(A.c.indexOf(B.c)>=0||B.c.indexOf(A.c)>=0))) r=true;
+  else for(i=0;i<A.k.length&&!r;i++){ var w=A.k[i]; if(B.k.indexOf(w)>=0&&(w.length>=2||w===A.last||w===B.last)) r=true; }
+  TSIM[key]=r; TSIM[b+'\u0001'+a]=r; return r;
+}
+function clashT(t,list){ for(var i=0;i<list.length;i++){ if(tsim(t,list[i])) return true; } return false; }
+// a name from outside the list that is clearly longer than every other name gives itself away
+function standout(names){ var u=[]; names.forEach(function(c){ if(u.indexOf(c)<0) u.push(c); }); if(u.length<2) return false; u.sort(function(a,b){ return nlen(b)-nlen(a); }); return !isListed(u[0])&&nlen(u[0])-nlen(u[1])>2; }
+
+/* ---------- typed answers */
+function jamo(s){ var out=''; for(var i=0;i<s.length;i++){ var c=s.charCodeAt(i); if(c>=0xAC00&&c<=0xD7A3){ var x=c-0xAC00, L=Math.floor(x/588), V=Math.floor((x%588)/28), T=x%28; out+=String.fromCharCode(0x1100+L,0x1161+V)+(T?String.fromCharCode(0x11A7+T):''); } else out+=s.charAt(i); } return out; }
+function lev(a,b){ var m=a.length,n=b.length; if(!m) return n; if(!n) return m; var prev=[],cur=[],i,j; for(j=0;j<=n;j++) prev[j]=j; for(i=1;i<=m;i++){ cur=[i]; for(j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a.charCodeAt(i-1)===b.charCodeAt(j-1)?0:1)); prev=cur; } return prev[n]; }
+function subDist(p,t){ var m=p.length,n=t.length; if(!m) return 0; var prev=[],cur=[],i,j,best; for(j=0;j<=n;j++) prev[j]=0; for(i=1;i<=m;i++){ cur=[i]; for(j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(p.charCodeAt(i-1)===t.charCodeAt(j-1)?0:1)); prev=cur; } best=m; for(j=0;j<=n;j++) if(prev[j]<best) best=prev[j]; return best; }
+// a typed title is graded like the choices: the part a choice would show must be there (a list of parts means all of them);
+// spacing, quotation marks, numbers, keys and words such as 오페라 do not matter, small slips are forgiven, and a wrong section word or number fails
+function partOk(k,n,J){ k=norm(k); if(!k) return true; if(n.indexOf(k)>=0) return true; var tol=k.length>=6?2:(k.length>=2?1:0); return tol>0&&subDist(jamo(k),J)<=tol; }
+function gradeTitle(p,text){
+  var P=PBY[p], n=norm(text), i; if(!n) return false;
+  var neg=P.kn||[]; for(i=0;i<neg.length;i++){ if(n.indexOf(norm(neg[i]))>=0) return false; }
+  var J=jamo(n), keys=P.ky||[];
+  for(i=0;i<keys.length;i++){ var parts=Array.isArray(keys[i])?keys[i]:[keys[i]]; if(parts.every(function(k){ return partOk(k,n,J); })) return true; }
+  return false;
+}
+var CNAMES=null;
+function cnames(){ if(CNAMES) return CNAMES; CNAMES=[]; ALLC.forEach(function(c){ [c].concat(CV[c]||[]).forEach(function(v){ var n=norm(v); if(n) CNAMES.push({c:c,n:n,j:jamo(n)}); }); }); return CNAMES; }
+function gradeComposer(p,text){
+  var ans=PBY[p].c, n=norm(text); if(!n) return false;
+  var L=cnames(), i, J=jamo(n), bestA=99, bestO=99;
+  for(i=0;i<L.length;i++){ if(L[i].n===n&&L[i].c===ans) return true; }
+  for(i=0;i<L.length;i++){ if(L[i].n===n) return false; }
+  for(i=0;i<L.length;i++){ var d=lev(J,L[i].j); if(L[i].c===ans){ if(d<bestA) bestA=d; } else if(d<bestO) bestO=d; }
+  var tol=norm(ans).length>=4?2:1;
+  return bestA<=tol&&bestA<bestO;
+}
+function keyHint(p){ return (PBY[p].kd||[]).join(' 또는 '); }
+
+/* ---------- state */
+function fresh(){return {v:1,at:0,stage:'play',runs:[],more:{},most:{},st:{},excl:[],altc:{},mr:{},ms:{},run:null,last:null,set:{qt:'mix',len:10,mm:0}};}
+function normalize(s){var f=fresh(); if(!s||typeof s!=='object') return f; for(var k in f){ if(!(k in s)) s[k]=f[k]; } var st=f.set; for(var j in (s.set||{})) st[j]=s.set[j]; s.set=st; return s;}
+var S=fresh();
+try{var raw=localStorage.getItem(LS_STATE); if(raw) S=normalize(JSON.parse(raw));}catch(e){}
+var UI={tab:null,paused:!!S.run,listen:null,picks:[],filter:'all',order:'num',hide:false,confirmQuit:false,confirmReset:false,audioErr:false,editExcl:false,draft:'',pdraft:{c:'',t:''}};
+try{var ru=localStorage.getItem(LS_UI); if(ru){var u=JSON.parse(ru); if(u&&typeof u==='object'){ if(Array.isArray(u.picks)) UI.picks=u.picks.filter(function(n){return !!PBY[n];}); if(u.filter) UI.filter=u.filter; if(u.order) UI.order=u.order; UI.hide=!!u.hide; if(u.tab) UI.tab=u.tab; }}}catch(e){}
+function saveUI(){try{localStorage.setItem(LS_UI,JSON.stringify({picks:UI.picks,filter:UI.filter,order:UI.order,hide:UI.hide,tab:UI.tab}));}catch(e){}}
+function save(){S.at=Date.now(); try{localStorage.setItem(LS_STATE,JSON.stringify(S));}catch(e){} pushCloud();}
+
+/* ---------- per-viewer cloud copy (artifact db), with this browser as fallback */
+var cloud={ref:null,busy:false,dirty:false,mode:'init'};
+var SYNC_TEXT={init:'기록 불러오는 중',cloud:'내 계정에 저장',saving:'저장 중',local:'이 브라우저에 저장',error:'저장 지연 · 이 브라우저에 저장됨'};
+function setSync(m){cloud.mode=m; var el=$('#sync'); if(el){el.textContent=SYNC_TEXT[m]; el.setAttribute('data-mode',m);}}
+function pushCloud(){
+  if(!cloud.ref) return;
+  if(cloud.busy){cloud.dirty=true; return;}
+  cloud.busy=true; setSync('saving');
+  (function loop(){
+    cloud.dirty=false;
+    cloud.ref.set({v:1,at:S.at,json:JSON.stringify(S)}).then(function(){
+      if(cloud.dirty) return loop();
+      cloud.busy=false; setSync('cloud');
+    },function(err){
+      cloud.busy=false;
+      // a viewer whose sharing level cannot write keeps progress in this browser only
+      if(err&&(err.code==='invalid_argument'||err.code==='not_granted'||err.code==='revoked'||err.code==='capability_disabled'||err.code==='capability_removed')){ cloud.ref=null; setSync('local'); }
+      else setSync('error');
+    });
+  })();
+}
+function pullCloud(){
+  if(!cloud.ref) return Promise.resolve();
+  return cloud.ref.get().then(function(snap){
+    var d=snap&&snap.exists?(snap.data()||{}):null;
+    var at=d&&d.at?d.at:0;
+    if(d&&d.json&&at>(S.at||0)){
+      if($('#subin')||$('#pc')) return;   // never wipe an answer that is being typed
+      S=normalize(JSON.parse(d.json)); refreshStale(); markTyped(S.run); UI.paused=!!S.run;
+      try{localStorage.setItem(LS_STATE,d.json);}catch(e){}
+      if(!UI.tab||!tabAllowedView(UI.tab)) UI.tab=defaultTab();
+      render();
+    } else if((S.at||0)>at){ pushCloud(); }
+  }).catch(function(){});
+}
+function initCloud(){
+  var cl=window.claude;
+  if(!cl||typeof cl.use!=='function'){setSync('local'); return;}
+  var user;
+  cl.use('user').then(function(u){user=u; return cl.use('db');}).then(function(db){
+    if(!user||!db){setSync('local'); return null;}
+    return user.id().then(function(uid){
+      if(!uid){setSync('local'); return null;}
+      cloud.ref=db.doc('data/users/'+uid+'/quiz');
+      return pullCloud().then(function(){ if(cloud.mode!=='error'&&cloud.mode!=='saving') setSync('cloud'); });
+    });
+  }).catch(function(){setSync('local');});
+}
+document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&!AU.playing) pullCloud(); });
+
+/* ---------- audio (Web Audio; clips are published files fetched by relative URL) */
+var AU={ctx:null,cache:{},order:[],src:null,t0:0,dur:0,playing:false,loading:false,token:0,raf:0,owner:null,ended:false};
+try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+function actx(){ if(!AU.ctx){ var C=window.AudioContext||window.webkitAudioContext; if(!C) return null; AU.ctx=new C(); } return AU.ctx; }
+function getBuf(id){
+  if(AU.cache[id]){ var i=AU.order.indexOf(id); if(i>=0) AU.order.splice(i,1); AU.order.push(id); return AU.cache[id]; }
+  var c=actx();
+  var pr=fetch('clips/'+id+'.mp3').then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.arrayBuffer(); })
+    .then(function(b){ return new Promise(function(res,rej){ c.decodeAudioData(b,res,rej); }); });
+  pr.catch(function(){ delete AU.cache[id]; var k=AU.order.indexOf(id); if(k>=0) AU.order.splice(k,1); });
+  AU.cache[id]=pr; AU.order.push(id);
+  while(AU.order.length>8){ delete AU.cache[AU.order.shift()]; }
+  return pr;
+}
+function preload(id){ if(id&&actx()) getBuf(id).catch(function(){}); }
+function stopAudio(){
+  AU.token++; AU.loading=false;
+  if(AU.src){ try{AU.src.onended=null; AU.src.stop();}catch(e){} AU.src=null; }
+  AU.playing=false; cancelAnimationFrame(AU.raf); paint();
+}
+function playClip(id,secs,owner,onStart){
+  stopAudio(); AU.owner=owner||'main'; AU.ended=false; UI.audioErr=false;
+  var my=AU.token, c=actx(); if(!c){ UI.audioErr=true; paint(); return; }
+  if(c.state!=='running'){ try{ c.resume(); }catch(e){} }
+  AU.loading=true; AU.dur=0; paint();
+  getBuf(id).then(function(buf){
+    if(my!==AU.token) return;
+    var go=function(){
+      if(my!==AU.token) return;
+      AU.loading=false;
+      var s=c.createBufferSource(); s.buffer=buf; var g=c.createGain(); s.connect(g); g.connect(c.destination);
+      var full=buf.duration, dur=(secs&&secs<full-0.25)?secs:full, t0=c.currentTime+0.03;
+      if(dur<full){ g.gain.setValueAtTime(1,t0+Math.max(0,dur-0.35)); g.gain.linearRampToValueAtTime(0.0001,t0+dur); }
+      s.start(t0,0,dur); AU.src=s; AU.t0=t0; AU.dur=dur; AU.playing=true; if(onStart){ try{ onStart(); }catch(e){} }
+      s.onended=function(){ if(AU.src===s){ AU.src=null; AU.playing=false; AU.ended=true; paint(); } };
+      tick();
+    };
+    if(c.state!=='running'){ c.resume().then(go,go); } else go();
+  },function(){ if(my!==AU.token) return; AU.loading=false; UI.audioErr=true; paint(); });
+}
+function tick(){ cancelAnimationFrame(AU.raf); var f=function(){ paint(); if(AU.playing) AU.raf=requestAnimationFrame(f); }; AU.raf=requestAnimationFrame(f); }
+function paint(){
+  var box=$('.player');
+  if(box){
+    var mine=AU.owner==='main', p=0, t=0, d=AU.dur||0;
+    if(mine&&AU.playing&&AU.ctx){ t=Math.min(d,Math.max(0,AU.ctx.currentTime-AU.t0)); p=d?t/d:0; }
+    else if(mine&&AU.ended){ p=1; t=d; }
+    box.style.setProperty('--p',p.toFixed(4));
+    box.classList.toggle('is-playing',mine&&(AU.playing||AU.loading));
+    box.classList.toggle('is-loading',mine&&AU.loading);
+    var tt=$('.ptime .t',box), btn=$('.playbtn',box), active=mine&&(AU.playing||AU.loading);
+    var runMode=box.getAttribute('data-mode')==='run', done=runMode&&S.run&&S.run.cur&&S.run.cur.pl&&!active;
+    if(btn) btn.disabled=runMode&&(active||!!done);
+    box.classList.toggle('is-done',!!done);
+    if(tt) tt.textContent=(mine&&AU.loading)?'불러오는 중':(done?'재생 끝 · 시험처럼 다시 들을 수 없습니다':(d?mmss(t)+' / '+mmss(d):'재생 버튼을 누르세요'));
+    var er=$('.aerr',box.parentNode); if(er) er.hidden=!UI.audioErr;
+  }
+  var btns=document.querySelectorAll('[data-owner]');
+  for(var i=0;i<btns.length;i++){ var b=btns[i]; b.classList.toggle('is-playing',b.getAttribute('data-owner')===AU.owner&&(AU.playing||AU.loading)); }
+}
+
+/* ---------- clips: random segment for multi-part / long / changed pieces, class segment for the rest */
+var lastClip={};
+function clipsFor(p){ var all=CLIPS[p]||[]; if(PBY[p].r) return all; var c=all.filter(function(x){return x.k==='c';}); return c.length?c:all; }
+function pickClip(p){
+  var list=clipsFor(p); if(list.length===1){ lastClip[p]=list[0].id; return list[0].id; }
+  var cand=list.filter(function(x){return x.id!==lastClip[p];}); if(!cand.length) cand=list;
+  var c=cand[rnd(cand.length)]; lastClip[p]=c.id; return c.id;
+}
+function clipInfo(p,id){ var l=CLIPS[p]||[]; for(var i=0;i<l.length;i++) if(l[i].id===id) return l[i]; return null; }
+function originText(p,id){
+  var c=clipInfo(p,id); if(!c) return '';
+  var span='원본 '+mmss(c.a)+'–'+mmss(c.b);
+  var s=c.k==='c' ? '7주차 수업에서 교수님이 튼 구간'+(c.ps&&c.ps.length?' ('+c.ps.map(function(x){return x+'차';}).join('·')+' 재생)':'')+' · '+span : '주제 구간 · '+span;
+  if(PBY[p].r) s+=' · 매번 다른 구간이 나오는 곡';
+  return s;
+}
+
+/* ---------- questions in the exam's three formats
+   No two options in one question share a composer or a title, and none carry names or titles that look alike.
+   Wrong titles are list titles (now and then one with only its section word changed); a name that only resembles a
+   listed composer (or a spelling trick on it) is used only where that composer is not among the options. */
+function pickType(){ var q=S.set.qt; if(q&&q!=='mix') return q; var r=Math.random(); return r<0.35?'composer':(r<0.6?'title':'pair'); }
+function composerOpts(p){
+  var P=PBY[p], ans=P.c, base=ALLC.filter(function(c){ return c!==ans&&!isFake(c); }), tries, o, s;
+  for(tries=0;tries<80;tries++){
+    o=[ans]; var nLook=0, nFake=0, pool=base.slice(), guard=0;
+    while(o.length<4&&pool.length&&guard++<80){
+      var i=wpick(pool.map(function(c){ return wComp(c,P); })), x=pool[i]; pool.splice(i,1);
+      var pick=x, lk=lookOf(x).filter(function(l){ return !clashC(l,o)&&!(isFake(l)&&nFake>0); });
+      if(lk.length&&nLook<2&&Math.random()<0.45) pick=lk[rnd(lk.length)];
+      if(clashC(pick,o)) continue;
+      o.push(pick); if(pick!==x){ nLook++; if(isFake(pick)) nFake++; }
+    }
+    if(o.length!==4) continue;
+    var nl=o.slice(1).filter(isListed).length;
+    if(nl<1||(nl===1&&Math.random()<0.5)) continue;
+    if(standout(o)) continue;
+    s=shuffle(o); return {o:s,a:s.indexOf(ans)};
+  }
+  o=[ans]; COMPOSERS.filter(function(x){ return x!==ans; }).sort(function(a,b){ return compDist(a,p)-compDist(b,p); }).forEach(function(c){ if(o.length<4&&!clashC(c,o)) o.push(c); });
+  s=shuffle(o); return {o:s,a:s.indexOf(ans)};
+}
+function titleOpts(p,ni){
+  var P=PBY[p], style=pickStyle(), alt=ni!=null&&ni>=0&&P.tb[ni];
+  var ans=alt?P.tb[ni]:labP(P,style), vpool=ALL.filter(function(n){ return n!==p&&PBY[n].vr; }), tries, o, lead;
+  for(tries=0;tries<80;tries++){
+    if(tries){ style=pickStyle(); ans=alt?P.tb[ni]:labP(P,style); }
+    var items=[ans], seen={}; plabels(P).forEach(function(x){ seen[x]=1; });
+    // a list title with only its section word changed (서곡/야상곡 and the like), never in the quoted-part style
+    if(style!=='Q'&&vpool.length&&Math.random()<0.25){
+      var vi=wpick(vpool.map(function(n){ return Math.pow(wPiece(P,PBY[n]),1.5); })), V=PBY[vpool[vi]].vr;
+      if(!seen[norm(V)]&&!clashT(V,items)){ items.push(V); seen[norm(V)]=1; }
+    }
+    var pool=ALL.filter(function(n){ return n!==p; }), g2=0;
+    while(items.length<4&&pool.length&&g2++<80){
+      var j=wpick(pool.map(function(n){ return Math.pow(wPiece(P,PBY[n]),1.5); })), Q=PBY[pool[j]]; pool.splice(j,1);
+      var tx=labsOf(Q,style).filter(function(x){ return !seen[norm(x)]&&!clashT(x,items); })[0];
+      if(!tx) continue; items.push(tx); seen[norm(tx)]=1;
+    }
+    if(items.length!==4) continue;
+    lead=nlen(ans)-Math.max.apply(null,items.slice(1).map(nlen)); if(lead>8&&tries<60) continue;   // the answer must not be by far the longest option
+    o=shuffle(items); return {o:o,a:o.indexOf(ans)};
+  }
+  o=[ans]; shuffle(ALL.filter(function(n){ return n!==p; })).forEach(function(n){ var t=labP(PBY[n],style); if(o.length<4&&!clashT(t,o)) o.push(t); });
+  o=shuffle(o); return {o:o,a:o.indexOf(ans)};
+}
+function okT(t,out,ut){ if(!t||ut[norm(t)]) return false; for(var i=0;i<out.length;i++){ if(tsim(t,out[i][1])) return false; } return true; }
+function okCn(c,out){ for(var i=0;i<out.length;i++){ if(simC(c,out[i][0])) return false; } return true; }
+function genKind(kind,P,style,out,ut){
+  var cand=[];
+  if(kind==='a'){        // another list piece, correctly linked
+    ALL.forEach(function(n){ var Q=PBY[n]; if(n===P.n||!okCn(Q.c,out)) return; var tx=labsOf(Q,style).filter(function(x){ return okT(x,out,ut); })[0]; if(!tx) return; cand.push({e:[Q.c,tx],w:Math.pow(wPiece(P,Q),1.5)}); });
+  } else if(kind==='v'){ // a list title with only its section word changed, under its own composer
+    if(style==='Q') return null;
+    ALL.forEach(function(n){ var Q=PBY[n]; if(n===P.n||!Q.vr||!okCn(Q.c,out)||!okT(Q.vr,out,ut)) return; cand.push({e:[Q.c,Q.vr],w:Math.pow(wPiece(P,Q),1.5)}); });
+  } else if(kind==='c'){ // a list title under a name that only resembles its composer's
+    ALL.forEach(function(n){ var Q=PBY[n]; if(n===P.n) return; lookOf(Q.c).forEach(function(l){ if(!okCn(l,out)) return; var tx=isFake(l)?labP(Q,style):labNG(Q,style); if(okT(tx,out,ut)) cand.push({e:[l,tx],w:Math.pow(wPiece(P,Q),1.5)}); }); });
+  } else {               // a list title under another composer of a nearby era
+    ALL.forEach(function(n){ var Q=PBY[n]; if(n===P.n) return; var tx=labNG(Q,style); if(!okT(tx,out,ut)) return; var wq=wPiece(P,Q); COMPOSERS.forEach(function(c){ if(c===Q.c||simC(c,Q.c)||!okCn(c,out)) return; var dd=Math.min(compDist(c,Q.n),compDist(c,P.n)); if(dd>10) return; cand.push({e:[c,tx],w:wq*prox(dd)}); }); });
+  }
+  if(!cand.length) return null;
+  return cand[wpick(cand.map(function(x){ return x.w; }))].e;
+}
+function pairDistinct(P,Tp,style){
+  var out=[[P.c,Tp]], ut={}, i;
+  plabels(P).forEach(function(x){ ut[x]=1; });
+  var r=Math.random(), nA=r<0.45?1:(r<0.85?2:3), kinds=[];
+  for(i=0;i<nA;i++) kinds.push('a');
+  while(kinds.length<3) kinds.push(['c','d','v'][wpick([0.45,0.4,0.15])]);
+  for(i=0;i<3;i++){
+    var e=genKind(kinds[i],P,style,out,ut)||genKind('a',P,style,out,ut);
+    if(!e) return null;
+    out.push(e); ut[norm(e[1])]=1;
+  }
+  return out;
+}
+function pairOpts(p,ni){
+  var P=PBY[p], style=pickStyle(), alt=ni!=null&&ni>=0&&P.tc[ni];
+  var Tp=alt?P.tc[ni]:labP(P,style), tries, o, txt, res;
+  for(tries=0;tries<60;tries++){
+    if(tries){ style=pickStyle(); Tp=alt?P.tc[ni]:labP(P,style); }
+    res=pairDistinct(P,Tp,style);
+    if(!res||standout(res.map(function(x){ return x[0]; }))) continue;
+    if(tries<45&&nlen(Tp)-Math.max.apply(null,res.slice(1).map(function(x){ return nlen(x[1]); }))>8) continue;
+    txt=res.map(function(x){ return x[0]+' - '+x[1]; });
+    o=shuffle(txt); return {o:o,a:o.indexOf(txt[0])};
+  }
+  res=[[P.c,Tp]]; var ut={}; plabels(P).forEach(function(x){ ut[x]=1; });
+  shuffle(ALL.filter(function(n){ return n!==p; })).forEach(function(n){ var Q=PBY[n], tx=labP(Q,style); if(res.length<4&&okCn(Q.c,res)&&okT(tx,res,ut)){ res.push([Q.c,tx]); ut[norm(tx)]=1; } });
+  txt=res.map(function(x){ return x[0]+' - '+x[1]; }); o=shuffle(txt); return {o:o,a:o.indexOf(txt[0])};
+}
+function buildOptions(p,t,ni){ return t==='composer'?composerOpts(p):(t==='title'?titleOpts(p,ni):pairOpts(p,ni)); }
+function nextAlt(p){ if(!S.altc) S.altc={}; var c=S.altc[p]||0; S.altc[p]=c+1; return c%2; }
+function makeQ(p){ var P=PBY[p], t=pickType(), ni=P.alt?nextAlt(p):-1, b=buildOptions(p,t,ni); return {p:p,c:pickClip(p),t:t,o:b.o,a:b.a,pk:null,ni:ni}; }
+// after a data update, rebuild the choices of a question that is waiting for an answer so old wording does not linger
+function refreshStale(){
+  var r=S.run; if(!r||S.dv===DV) return;
+  if(r.cur&&r.cur.pk==null){ var b=buildOptions(r.cur.p,r.cur.t,r.cur.ni==null?-1:r.cur.ni); r.cur.o=b.o; r.cur.a=b.a; }
+  if(r.pre){ var b2=buildOptions(r.pre.p,r.pre.t,r.pre.ni==null?-1:r.pre.ni); r.pre.o=b2.o; r.pre.a=b2.a; }
+  S.dv=DV;
+}
+
+/* ---------- the sieve, and the record of misses in the typed mode */
+function sieve(p,k){
+  var key=String(p);
+  if(!S.more[key]){ S.more[key]=[k]; return 'more'; }
+  if(S.more[key].indexOf(k)<0) S.more[key].push(k);
+  if(!S.most[key]){ S.most[key]=[k]; return 'most'; }
+  if(S.most[key].indexOf(k)<0) S.most[key].push(k);
+  return 'most+';
+}
+function markM(p,k,kind){ var key=String(p), l=S.mr[key]||(S.mr[key]=[]); for(var i=0;i<l.length;i++){ if(l[i][0]===k&&l[i][1]===kind) return {p:key,k:k,kind:kind,added:0}; } l.push([k,kind]); return {p:key,k:k,kind:kind,added:1}; }
+function unmarkM(m){ if(!m||!m.added) return; var l=S.mr[m.p]; if(!l) return; for(var i=l.length-1;i>=0;i--){ if(l[i][0]===m.k&&l[i][1]===m.kind){ l.splice(i,1); break; } } if(!l.length) delete S.mr[m.p]; }
+function maxK(){ var m=0; S.runs.forEach(function(r){ if(r.k>m) m=r.k; }); return m; }
+function setFor(type){
+  if(type==='play') return ALL.slice();
+  if(type==='full'){ var ex={}; (S.excl||[]).forEach(function(n){ex[n]=1;}); return ALL.filter(function(n){return !ex[n];}); }
+  if(type==='more') return keysNum(S.more); if(type==='most') return keysNum(S.most); if(type==='mx') return keysNum(S.mr||{}); return [];
+}
+function tabOf(type){ return type==='full'?'replay':type; }
+function tabList(){ var l=['play','more','most','replay']; if(S.stage==='done') l.push('mx'); return l; }
+function tabAllowedView(tab){ return tabList().indexOf(tab)>=0; }
+function defaultTab(){ if(S.run) return tabOf(S.run.type); return {play:'play',more:'more',most:'most',done:'replay'}[S.stage]||'play'; }
+function canStart(type){
+  if(S.run) return false;
+  if(type==='play') return S.stage==='play';
+  if(type==='more') return S.stage!=='play'&&setFor('more').length>0;
+  if(type==='most') return (S.stage==='most'||S.stage==='done')&&setFor('most').length>0;
+  if(type==='full') return S.stage==='done'&&setFor('full').length>0;
+  if(type==='mx') return S.stage==='done'&&setFor('mx').length>0;
+  return false;
+}
+function mustFinish(r){ return r.type==='play'||(r.type==='more'&&S.stage==='more')||(r.type==='most'&&S.stage==='most'); }
+function isFin(cur){ if(!cur) return false; if(cur.typed) return !!(cur.pt&&cur.pt.res); return cur.pk!=null&&(!cur.sub||!!cur.sub.res); }
+// in the typed mode a 연결 question has no choices: composer and title are both written
+function markTyped(r){ if(!r||!r.mm) return; [r.cur,r.pre].forEach(function(q){ if(q&&q.t==='pair'&&q.pk==null&&!q.sub) q.typed=1; }); }
+function startRun(type){
+  if(!canStart(type)) return;
+  var q=shuffle(setFor(type)), k=type==='play'?1:(type==='full'?maxK()+1:Math.max(1,maxK()));
+  var mm=type==='mx'?1:((S.stage==='done'&&S.set.mm)?1:0);
+  S.last=null; UI.confirmQuit=false; UI.paused=false; UI.listen=null; UI.draft='';
+  S.run={type:type,k:k,q:q,i:0,ans:[],cur:makeQ(q[0]),pre:q.length>1?makeQ(q[1]):null,started:Date.now(),mm:mm}; S.dv=DV; markTyped(S.run); UI.pdraft={c:'',t:''};
+  UI.tab=tabOf(type); saveUI(); save(); render(); window.scrollTo(0,0); playCurrent();
+}
+function playCurrent(){
+  var r=S.run; if(!r||!r.cur) return; if(r.pre) preload(r.pre.c);
+  var cur=r.cur; if(cur.pl){ paint(); return; }   // exam rule: each clip plays once
+  playClip(cur.c, S.set.len===5?5:0, 'main', function(){ if(S.run&&S.run.cur===cur&&!cur.pl){ cur.pl=1; save(); } });
+}
+function answer(i){
+  var r=S.run; if(!r||!r.cur||r.cur.pk!=null||r.cur.typed) return;
+  var cur=r.cur; cur.pk=i; var ok=i===cur.a, st=S.st[cur.p]||[0,0]; st[0]++; if(ok) st[1]++; S.st[cur.p]=st;
+  if(ok&&r.mm&&(cur.t==='composer'||cur.t==='title')){
+    cur.sub={need:cur.t==='composer'?'title':'composer',res:null,v:''}; UI.draft='';
+    save(); render(); afterAnswer(); return;
+  }
+  settle(ok, ok?null:sieve(cur.p,r.k), ok?null:'x');
+}
+function settle(ok,add,mk){
+  var r=S.run, cur=r.cur;
+  if(r.mm){ var ms=S.ms[cur.p]||[0,0]; ms[0]++; if(ok) ms[1]++; S.ms[cur.p]=ms; if(mk) cur.madd=markM(cur.p,r.k,mk); }
+  r.ans.push({p:cur.p,t:cur.t,ok:ok,add:add,c:cur.c,mk:(r.mm&&mk)?mk:null});
+  UI.draft=''; save(); render(); afterAnswer();
+}
+function submitSub(text){
+  var r=S.run; if(!r||!r.cur||!r.cur.sub||r.cur.sub.res) return;
+  var cur=r.cur, sub=cur.sub, v=String(text||'').replace(/\s+/g,' ').trim().slice(0,80);
+  if(!v){ var inp=$('#subin'); if(inp) inp.focus(); return; }
+  sub.v=v; var ok=sub.need==='title'?gradeTitle(cur.p,v):gradeComposer(cur.p,v);
+  sub.res=ok?'ok':'bad';
+  settle(ok,null,ok?null:(sub.need==='title'?'t':'c'));
+}
+function skipSub(){
+  var r=S.run; if(!r||!r.cur||!r.cur.sub||r.cur.sub.res) return;
+  var sub=r.cur.sub; sub.res='skip'; sub.v='';
+  settle(false,null,sub.need==='title'?'t':'c');
+}
+function submitPair(ct,tt){
+  var r=S.run; if(!r||!r.cur||!r.cur.typed||(r.cur.pt&&r.cur.pt.res)) return;
+  var cur=r.cur, c=String(ct||'').replace(/\s+/g,' ').trim().slice(0,60), t=String(tt||'').replace(/\s+/g,' ').trim().slice(0,80);
+  if(!c||!t){ var f=$(c?'#pt':'#pc'); if(f) f.focus(); return; }
+  var okc=gradeComposer(cur.p,c), okt=gradeTitle(cur.p,t);
+  cur.pt={c:c,t:t,okc:okc,okt:okt,res:(okc&&okt)?'ok':'bad'};
+  finishPair();
+}
+function skipPair(){
+  var r=S.run; if(!r||!r.cur||!r.cur.typed||(r.cur.pt&&r.cur.pt.res)) return;
+  r.cur.pt={c:'',t:'',okc:false,okt:false,res:'skip'}; finishPair();
+}
+function snapSieve(p){ var key=String(p); return {key:key,more:S.more[key]?S.more[key].slice():null,most:S.most[key]?S.most[key].slice():null}; }
+function undoSieve(u){ if(!u) return; if(u.more) S.more[u.key]=u.more; else delete S.more[u.key]; if(u.most) S.most[u.key]=u.most; else delete S.most[u.key]; }
+// a typed 연결 with one part wrong is a writing miss (recorded for review only); with both wrong the piece was not recognised,
+// so it is also sieved into More/Most like a wrong choice
+function finishPair(){
+  var r=S.run, cur=r.cur, pt=cur.pt, ok=pt.res==='ok', st=S.st[cur.p]||[0,0], add=null, mk=null;
+  st[0]++; if(ok) st[1]++; S.st[cur.p]=st;
+  if(!ok){ if(!pt.okc&&!pt.okt){ cur.sundo=snapSieve(cur.p); add=sieve(cur.p,r.k); mk='p'; } else mk=pt.okc?'t':'c'; }
+  UI.pdraft={c:'',t:''};
+  settle(ok,add,mk);
+}
+function overrideTyped(){
+  var r=S.run, cur=r&&r.cur; if(!cur) return;
+  var o=cur.typed?cur.pt:cur.sub; if(!o||o.res!=='bad') return;
+  o.res='ovr'; unmarkM(cur.madd); cur.madd=null;
+  if(cur.typed){ undoSieve(cur.sundo); cur.sundo=null; var st=S.st[cur.p]; if(st) st[1]=Math.min(st[0],st[1]+1); }
+  var last=r.ans[r.ans.length-1]; if(last&&last.p===cur.p){ last.ok=true; last.mk=null; last.add=null; }
+  var ms=S.ms[cur.p]; if(ms) ms[1]=Math.min(ms[0],ms[1]+1);
+  save(); render(); afterAnswer();
+}
+function afterAnswer(){
+  var inp=$('#subin');
+  if(inp){ try{ inp.focus({preventScroll:true}); }catch(e){ inp.focus(); } var f=$('.subj'); if(f&&f.scrollIntoView) f.scrollIntoView({block:'nearest'}); return; }
+  var nb=$('[data-act="next"]'); if(nb){ try{ nb.focus({preventScroll:true}); }catch(e){} var v=$('.verdict'); if(v&&v.scrollIntoView) v.scrollIntoView({block:'nearest'}); }
+}
+function nextQ(){
+  var r=S.run; if(!r||!r.cur||!isFin(r.cur)) return;
+  r.i++; UI.confirmQuit=false; UI.draft='';
+  if(r.i>=r.q.length){ finishRun(); return; }
+  r.cur=r.pre||makeQ(r.q[r.i]); r.pre=r.i+1<r.q.length?makeQ(r.q[r.i+1]):null; markTyped(r); UI.pdraft={c:'',t:''};
+  save(); render(); window.scrollTo(0,0); playCurrent();
+}
+function finishRun(){
+  var r=S.run; stopAudio();
+  var ok=r.ans.filter(function(x){return x.ok;}).length, wrong=r.ans.filter(function(x){return !x.ok;}).map(function(x){return {p:x.p,add:x.add,mk:x.mk||null};});
+  var from=S.stage;
+  if(r.type==='play'||r.type==='full') S.runs.push({k:r.k,type:r.type,n:r.q.length,ok:ok,at:Date.now(),mm:r.mm?1:0});
+  if(r.type==='play'&&S.stage==='play') S.stage=keysNum(S.more).length?'more':'done';
+  else if(r.type==='more'&&S.stage==='more') S.stage=keysNum(S.most).length?'most':'done';
+  else if(r.type==='most'&&S.stage==='most') S.stage='done';
+  S.last={type:r.type,k:r.k,n:r.q.length,ok:ok,wrong:wrong,from:from,to:S.stage,at:Date.now(),mm:r.mm?1:0};
+  S.run=null; save(); render(); window.scrollTo(0,0);
+}
+function quitRun(){
+  var r=S.run; if(!r||mustFinish(r)) return; stopAudio();
+  if(r.type==='full'&&r.ans.length) S.runs.push({k:r.k,type:'full',n:r.ans.length,of:r.q.length,ok:r.ans.filter(function(x){return x.ok;}).length,at:Date.now(),cut:1,mm:r.mm?1:0});
+  S.run=null; UI.confirmQuit=false; UI.draft=''; save(); render();
+}
+
+/* ---------- views */
+function tabInfo(t){
+  var nMore=keysNum(S.more).length, nMost=keysNum(S.most).length, r=S.run;
+  var five=S.stage==='done';
+  if(t==='play'){ if(r&&r.type==='play') return {sub:(r.i+(isFin(r.cur)?1:0))+'/50 진행'}; return S.stage==='play'?{sub:'50곡'}:{sub:five?'마침':'1회차 끝',done:1}; }
+  if(t==='more') return S.stage==='play'?{sub:'잠김',locked:1}:{sub:nMore+'곡',done:S.stage==='most'||S.stage==='done'};
+  if(t==='most') return (S.stage==='play'||S.stage==='more')?{sub:'잠김',locked:1}:{sub:nMost+'곡',done:S.stage==='done'};
+  if(t==='mx'){ if(r&&r.type==='mx') return {sub:(r.i+(isFin(r.cur)?1:0))+'/'+r.q.length+' 진행'}; return {sub:keysNum(S.mr||{}).length+'곡'}; }
+  if(S.stage!=='done') return {sub:'잠김',locked:1};
+  if(r&&r.type==='full') return {sub:r.k+'회차 진행'};
+  return {sub:(maxK()+1)+'회차'+(five?'':' 도전')};
+}
+function renderSteps(){
+  var names={play:'Play',more:'More',most:'Most',replay:'Replay',mx:MN}, tabs=tabList(), el=$('#steps');
+  el.className='steps'+(tabs.length>4?' five':'');
+  el.innerHTML=tabs.map(function(t,i){
+    var s=tabInfo(t);
+    return (i?'<span class="chev" aria-hidden="true">›</span>':'')+
+      '<button class="step step-'+t+(UI.tab===t?' is-on':'')+(s.locked?' is-locked':'')+'" role="tab" aria-selected="'+(UI.tab===t)+'" data-act="tab" data-tab="'+t+'">'+
+      '<span class="step-n">'+names[t]+'</span><span class="step-s">'+(s.locked?ICON.lock:'')+(s.done?ICON.check:'')+esc(s.sub)+'</span></button>';
+  }).join('');
+}
+function settingsBlock(kind){
+  function seg(act,cur,items){ return '<div class="seg" role="group">'+items.map(function(it){ var on=String(cur)===String(it[0]); return '<button class="seg-b'+(on?' on':'')+'" aria-pressed="'+on+'" data-act="'+act+'" data-v="'+it[0]+'">'+it[1]+'</button>'; }).join('')+'</div>'; }
+  var done=S.stage==='done', mm=kind==='mx'||(done&&!!S.set.mm);
+  var h='<div class="settings">'+
+    '<div class="set"><span class="set-l">문항 형식</span>'+seg('setqt',S.set.qt,[['mix','섞어서'],['composer','작곡가'],['title','제목'],['pair','연결']])+'</div>'+
+    '<div class="set"><span class="set-l">재생 길이</span>'+seg('setlen',S.set.len,[[10,'10초 안팎'],[5,'5초']])+'</div>';
+  if(done&&kind!=='mx') h+='<div class="set"><span class="set-l">모드</span>'+seg('setmm',S.set.mm?1:0,[[0,'일반'],[1,MN]])+'</div>';
+  h+='<p class="note">시험처럼 문항마다 음원은 한 번만 재생되고, 멈추거나 다시 들을 수 없습니다. 이름이나 곡명이 비슷한 보기는 한 문항에 함께 나오지 않습니다.</p>';
+  if(mm) h+='<p class="note">'+MN+' 모드: 작곡가나 제목만 묻는 문항은 객관식을 맞힌 뒤 나머지 하나(제목 또는 작곡가)를 직접 쓰고, 연결 문항은 보기 없이 작곡가와 제목을 모두 직접 씁니다. 틀린 곡은 '+MN+' 탭에 회차와 함께 모입니다.</p>';
+  return h+'</div>';
+}
+function flowList(){
+  var st=S.stage, rows=[
+    ['play','Play','50곡을 무작위 순서로 한 번씩 모두 풉니다. 틀린 곡은 More로 걸러집니다.', st==='play'?'now':'done'],
+    ['more','More','More의 곡을 다시 풉니다. 또 틀린 곡은 Most로 걸러집니다.', st==='play'?'lock':(st==='more'?'now':'done')],
+    ['most','Most','Most의 곡을 다시 풉니다. 이 단계까지 마치면 첫 학습이 끝납니다.', (st==='play'||st==='more')?'lock':(st==='most'?'now':'done')],
+    ['replay','Replay','필요한 곡만 골라 듣거나 전곡에 다시 도전합니다. 회차마다 틀린 곡이 More와 Most에 표시됩니다.', st==='done'?'now':'lock']];
+  if(st==='done') rows.push(['mx',MN,MN+' 모드에서 틀린 곡을 모아 다시 풉니다. 작곡가나 제목만 묻는 문항은 나머지 항목을, 연결 문항은 둘 다 직접 써야 정답입니다.','open']);
+  var lab={now:'지금 단계',done:'마침',lock:'잠김',open:'열림'};
+  return '<ol class="flow" aria-label="학습 순서">'+rows.map(function(r){ return '<li><span class="fn">'+r[1]+'</span><span class="fd">'+r[2]+'</span><span class="fs '+r[3]+'">'+lab[r[3]]+'</span></li>'; }).join('')+'</ol>';
+}
+function mxKs(p){ var ks=[]; ((S.mr||{})[String(p)]||[]).forEach(function(x){ if(ks.indexOf(x[0])<0) ks.push(x[0]); }); return ks.sort(function(a,b){return a-b;}); }
+function tagsFor(p){
+  var key=String(p), h='';
+  if(S.more[key]) h+=S.more[key].map(function(k){return '<span class="tag more">More '+k+'회차</span>';}).join('');
+  if(S.most[key]) h+=S.most[key].map(function(k){return '<span class="tag most">Most '+k+'회차</span>';}).join('');
+  if(S.stage==='done') h+=mxKs(p).map(function(k){return '<span class="tag mx">'+MN+' '+k+'회차</span>';}).join('');
+  return h;
+}
+function hearBtn(p){ return '<button class="icon-btn" data-act="hear" data-p="'+p+'" data-owner="h'+p+'" aria-label="'+pad2(p)+'번 듣기">'+ICON.play+ICON.stop+'</button>'; }
+function listRows(list,kind){
+  if(!list.length) return '<p class="empty">'+(kind==='most'?'아직 Most로 걸러진 곡이 없습니다.':'아직 More로 걸러진 곡이 없습니다.')+'</p>';
+  return '<ul class="plist">'+list.map(function(p){
+    var P=PBY[p], key=String(p), tags=(kind==='most'?S.most[key]:S.more[key])||[];
+    return '<li class="prow nocheck"><span class="pno">'+pad2(p)+'</span><span class="pmain"><span class="pc">'+esc(P.c)+'</span><span class="pt">'+esc(P.s)+'</span>'+
+      '<span class="tags">'+tags.map(function(k){return '<span class="tag '+kind+'">'+k+'회차</span>';}).join('')+'</span></span>'+hearBtn(p)+'</li>';
+  }).join('')+'</ul>';
+}
+var MKIND={x:'객관식',t:'제목 쓰기',c:'작곡가 쓰기',p:'작곡가·제목 쓰기'};
+function mxRows(list){
+  if(!list.length) return '';
+  return '<ul class="plist">'+list.map(function(p){
+    var P=PBY[p], recs=(S.mr[String(p)]||[]).slice().sort(function(a,b){return a[0]-b[0];}), ms=S.ms[p]||[0,0];
+    return '<li class="prow nocheck"><span class="pno">'+pad2(p)+'</span><span class="pmain"><span class="pc">'+esc(P.c)+'</span><span class="pt">'+esc(P.s)+'</span>'+
+      '<span class="tags">'+recs.map(function(x){return '<span class="tag mx">'+x[0]+'회차 · '+MKIND[x[1]]+'</span>';}).join('')+'<span class="tag plain">'+MN+' 맞힘 '+ms[1]+'/'+ms[0]+'</span></span></span>'+hearBtn(p)+'</li>';
+  }).join('')+'</ul>';
+}
+function busyNote(type){
+  var r=S.run; if(!r||r.type===type) return '';
+  var name={play:'Play',more:'More',most:'Most',full:'Replay 전곡 도전',mx:MN}[r.type];
+  return '<p class="note">진행 중인 '+name+' ('+r.i+'/'+r.q.length+')를 마치'+(mustFinish(r)?'면':'거나 그만두면')+' 시작할 수 있습니다. <button class="link" data-act="tab" data-tab="'+tabOf(r.type)+'">이어서 하기</button></p>';
+}
+function resumeBlock(r){
+  var label={play:'Play 1회차',more:'More',most:'Most',full:'Replay '+r.k+'회차',mx:MN}[r.type]+(r.mm&&r.type!=='mx'?' · '+MN+' 모드':'');
+  return '<div class="card"><p class="note">진행 중: '+label+' · '+r.i+' / '+r.q.length+' 풀었음</p><button class="btn primary big" data-act="resume">이어서 하기</button></div>';
+}
+function lockedView(name,how,what){
+  return '<section class="hero"><p class="eyebrow">'+name+' · 잠김</p><h1 class="h1">'+esc(how)+'</h1><p class="lead">'+esc(what)+'</p></section>'+flowList();
+}
+function viewPlay(){
+  var r=S.run&&S.run.type==='play'?S.run:null;
+  if(S.stage==='play'){
+    return '<section class="hero"><p class="eyebrow">PLAY · 1회차 첫 학습</p><h1 class="h1">50곡 전곡 듣기</h1>'+
+      '<p class="lead">50곡이 무작위 순서로 10초 안팎씩 나옵니다. 문항은 시험처럼 작곡가, 제목, 작곡가와 제목 연결 세 형식이 섞여 나옵니다. 50곡을 모두 풀어야 More와 Most가 열립니다.</p>'+
+      (r?resumeBlock(r):settingsBlock('play')+'<button class="btn primary big" data-act="start" data-type="play">Play 시작</button>'+busyNote('play'))+'</section>'+flowList();
+  }
+  var rec=S.runs.filter(function(x){return x.type==='play';})[0];
+  return '<section class="hero"><p class="eyebrow">PLAY · 1회차 기록</p><h1 class="h1">'+(rec?'<span class="num">'+rec.ok+'</span> / '+rec.n+' 정답':'1회차를 마쳤습니다')+'</h1>'+
+    '<p class="lead">Play는 첫 학습에서 한 번만 풉니다. 전곡에 다시 도전하려면 Most까지 마친 뒤 Replay를 이용하세요.</p></section>'+flowList();
+}
+function viewSet(kind){
+  var name=kind==='more'?'More':'Most';
+  if(kind==='more'&&S.stage==='play') return lockedView('More','Play에서 50곡을 모두 풀면 열립니다.','Play에서 틀린 곡이 이곳에 모입니다.');
+  if(kind==='most'&&(S.stage==='play'||S.stage==='more')) return lockedView('Most','More를 한 번 끝까지 풀면 열립니다.','More에서 또 틀린 곡이 이곳에 걸러집니다.');
+  var list=setFor(kind), r=S.run&&S.run.type===kind?S.run:null, first=(kind==='more'&&S.stage==='more')||(kind==='most'&&S.stage==='most');
+  var lead=kind==='more'
+    ? (first?'첫 학습 단계입니다. 아래 곡을 모두 다시 풀어야 하며, 여기서 또 틀린 곡은 Most로 걸러집니다.':'한 번이라도 틀린 곡입니다. 곡마다 틀린 회차가 붙어 있습니다.')
+    : (first?'첫 학습의 마지막 단계입니다. 아래 곡을 모두 다시 풀면 Replay가 열립니다.':'More에 있던 곡을 다시 틀린 기록입니다. 곡마다 걸러진 회차가 붙어 있습니다.');
+  var action='';
+  if(r) action=resumeBlock(r);
+  else if(list.length) action=settingsBlock(kind)+'<button class="btn primary big" data-act="start" data-type="'+kind+'"'+(canStart(kind)?'':' disabled')+'>'+name+' 풀기 · '+list.length+'곡</button>'+busyNote(kind);
+  return '<section class="hero tone-'+kind+'"><p class="eyebrow">'+name.toUpperCase()+' · '+(kind==='more'?'한 번 이상 틀린 곡':'다시 틀린 곡')+'</p><h1 class="h1"><span class="num">'+list.length+'</span>곡</h1><p class="lead">'+lead+'</p>'+action+'</section>'+listRows(list,kind);
+}
+function viewMx(){
+  var list=setFor('mx'), r=S.run&&S.run.type==='mx'?S.run:null, action='';
+  var lead=list.length
+    ? MN+' 모드에서 틀린 곡입니다. 회차와 함께 객관식에서 틀렸는지, 제목이나 작곡가를 직접 쓰다 틀렸는지가 붙어 있습니다. 이 탭의 문제는 늘 '+MN+' 모드로 나옵니다.'
+    : 'Replay 전곡 도전이나 More·Most를 '+MN+' 모드로 풀면 틀린 곡이 이곳에 모입니다. 작곡가나 제목만 묻는 문항은 객관식을 맞힌 뒤 나머지 하나를 직접 쓰고, 연결 문항은 보기 없이 둘 다 직접 씁니다.';
+  if(r) action=resumeBlock(r);
+  else if(list.length) action=settingsBlock('mx')+'<button class="btn primary big" data-act="start" data-type="mx"'+(canStart('mx')?'':' disabled')+'>'+MN+' 풀기 · '+list.length+'곡</button>'+busyNote('mx');
+  else action='<div class="row"><button class="btn" data-act="tab" data-tab="replay">Replay로 가기</button></div>';
+  return '<section class="hero tone-mx"><p class="eyebrow">'+MNU+' · 직접 쓰기까지</p><h1 class="h1"><span class="num">'+list.length+'</span>곡</h1><p class="lead">'+lead+'</p>'+action+'</section>'+mxRows(list);
+}
+function historyRows(){
+  var rows=S.runs.slice().sort(function(a,b){return a.k-b.k;});
+  if(!rows.length) return '';
+  return '<table class="hist"><caption class="note" style="text-align:left;padding-bottom:4px">회차 기록</caption><tbody>'+rows.map(function(x){
+    var name=(x.type==='play'?'Play':'전곡 도전'+(x.cut?'':(x.n<50?' ('+x.n+'곡)':'')))+(x.mm?' · '+MN:'');
+    var score=x.cut?(x.ok+' / '+x.n+' · '+x.of+'곡 중 중단'):(x.ok+' / '+x.n);
+    return '<tr><td>'+x.k+'회차 · '+name+'</td><td class="when">'+dateK(x.at)+'</td><td>'+score+'</td></tr>';
+  }).join('')+'</tbody></table>';
+}
+function filterBase(){ return UI.filter==='more'?keysNum(S.more):(UI.filter==='most'?keysNum(S.most):(UI.filter==='mx'&&S.stage==='done'?keysNum(S.mr||{}):ALL)); }
+function viewReplay(){
+  if(S.stage!=='done') return lockedView('Replay','첫 학습을 Most까지 마치면 열립니다.','Play → More → Most를 차례로 모두 풀어야 합니다.');
+  if(UI.listen) return viewListen();
+  var r=S.run&&S.run.type==='full'?S.run:null, k=r?r.k:maxK()+1;
+  var nMore=keysNum(S.more).length, nMost=keysNum(S.most).length, nMx=keysNum(S.mr||{}).length;
+  var base=filterBase();
+  var picked={}; UI.picks.forEach(function(n){picked[n]=1;});
+  var rows=base.length?'<ul class="plist">'+base.map(function(p){
+      var P=PBY[p];
+      return '<li class="prow"><input class="cb" type="checkbox" id="pk'+p+'" data-pick="'+p+'"'+(picked[p]?' checked':'')+' aria-label="'+pad2(p)+'번 선택">'+
+        '<label class="pno" for="pk'+p+'">'+pad2(p)+'</label><label class="pmain" for="pk'+p+'"><span class="pc">'+esc(P.c)+'</span><span class="pt">'+esc(P.s)+'</span><span class="tags">'+tagsFor(p)+'</span></label>'+hearBtn(p)+'</li>';
+    }).join('')+'</ul>':'<p class="empty">이 목록에 곡이 없습니다.</p>';
+  function chip(v,l){ return '<button class="chip'+(UI.filter===v?' on':'')+'" data-act="filter" data-v="'+v+'" aria-pressed="'+(UI.filter===v)+'">'+l+'</button>'; }
+  var inc=setFor('full'), exN=50-inc.length;
+  var exEditor='';
+  if(!r&&UI.editExcl){
+    var exm={}; (S.excl||[]).forEach(function(n){exm[n]=1;});
+    exEditor='<div class="row"><button class="btn" data-act="exall">모두 포함</button><button class="btn" data-act="exnone">모두 빼기</button></div>'+
+      '<ul class="plist">'+ALL.map(function(p){
+        var P=PBY[p], st=S.st[p]||[0,0];
+        return '<li class="prow"><input class="cb" type="checkbox" id="in'+p+'" data-incl="'+p+'"'+(exm[p]?'':' checked')+' aria-label="'+pad2(p)+'번 도전 목록에 포함">'+
+          '<label class="pno" for="in'+p+'">'+pad2(p)+'</label><label class="pmain" for="in'+p+'"><span class="pc">'+esc(P.c)+'</span><span class="pt">'+esc(P.s)+'</span>'+
+          '<span class="tags"><span class="tag plain">맞힘 '+st[1]+'/'+st[0]+'</span>'+tagsFor(p)+'</span></label>'+hearBtn(p)+'</li>';
+      }).join('')+'</ul>';
+  }
+  return '<section class="hero"><p class="eyebrow">REPLAY</p><h1 class="h1">다시 듣기</h1><p class="lead">필요한 곡만 골라 듣거나, Play처럼 전곡에 다시 도전합니다. 퀴즈는 '+MN+' 모드로도 풀 수 있습니다.</p></section>'+
+    '<section class="card"><h2 class="h2">전곡 도전 <span class="tag plain">'+k+'회차</span></h2>'+
+      '<p>Play처럼 다시 풉니다. 처음 틀린 곡은 More에, More에 있던 곡을 또 틀리면 Most에 '+k+'회차로 함께 표시됩니다. 익숙해진 곡은 도전 목록에서 뺄 수 있습니다.</p>'+
+      (r?resumeBlock(r):
+        '<div class="row"><span class="note" id="exnote">도전 목록 <b>'+inc.length+'</b>곡'+(exN?' · 뺀 곡 '+exN+'곡':'')+'</span>'+
+        '<button class="btn" data-act="exedit" aria-expanded="'+UI.editExcl+'">'+(UI.editExcl?'편집 닫기':'목록 편집')+'</button></div>'+exEditor+
+        settingsBlock('full')+'<button class="btn primary big" id="fullstart" data-act="start" data-type="full"'+(canStart('full')?'':' disabled')+'>'+k+'회차 시작 · '+inc.length+'곡</button>'+busyNote('full'))+
+      historyRows()+'</section>'+
+    '<section class="card"><h2 class="h2">골라 듣기</h2><p>듣고 싶은 곡을 체크한 뒤 차례로 듣습니다. 제목을 가리고 들으면 스스로 맞혀 볼 수 있고, 확인한 제목은 다시 가릴 수 있습니다.</p>'+
+      '<div class="chips">'+chip('all','전체 50곡')+chip('more','More '+nMore+'곡')+chip('most','Most '+nMost+'곡')+chip('mx',MN+' '+nMx+'곡')+'</div>'+
+      '<div class="row"><button class="btn" data-act="selall">이 목록 모두 선택</button><button class="btn" data-act="selnone">선택 해제</button></div>'+
+      '<div class="settings"><div class="set"><span class="set-l">순서</span><div class="seg">'+
+        '<button class="seg-b'+(UI.order==='num'?' on':'')+'" data-act="order" data-v="num" aria-pressed="'+(UI.order==='num')+'">번호순</button>'+
+        '<button class="seg-b'+(UI.order==='mix'?' on':'')+'" data-act="order" data-v="mix" aria-pressed="'+(UI.order==='mix')+'">섞어서</button></div></div>'+
+        '<div class="set"><span class="set-l">제목</span><div class="seg">'+
+        '<button class="seg-b'+(!UI.hide?' on':'')+'" data-act="hide" data-v="0" aria-pressed="'+(!UI.hide)+'">보이기</button>'+
+        '<button class="seg-b'+(UI.hide?' on':'')+'" data-act="hide" data-v="1" aria-pressed="'+UI.hide+'">가리기</button></div></div></div>'+
+      '<button class="btn primary big" id="lstart" data-act="lstart"'+(UI.picks.length?'':' disabled')+'>선택한 '+UI.picks.length+'곡 듣기</button>'+rows+'</section>';
+}
+// with titles hidden, the answer can be revealed and covered again as often as wanted; the toggle sits above the answer
+// so it stays in the same place, and a covered title is not in the page at all (not even its length)
+function viewListen(){
+  var L=UI.listen, p=L.q[L.i], pool=clipsFor(p);
+  var shown=!UI.hide||L.shown, ans='<div class="ans-wrap">'+answerBlock(p,L.c)+'</div>';
+  var body=!UI.hide?ans:'<div class="reveal-box'+(shown?' is-open':'')+'"><div class="rv-row">'+
+    (shown?'<button class="btn rv-btn" data-act="hidet" aria-expanded="true">다시 가리기</button>'
+          :'<button class="btn rv-btn" data-act="show" aria-expanded="false">정답 보기</button><p class="note">제목을 가렸습니다. 들어 보고 떠올린 뒤 확인하세요.</p>')+
+    '</div>'+(shown?ans:'')+'</div>';
+  return '<section class="run"><div class="qmeta"><span class="mono">골라 듣기</span><span class="mono">'+(L.i+1)+' / '+L.q.length+'</span></div>'+
+    '<div class="bar" aria-hidden="true"><span style="width:'+((L.i+1)/L.q.length*100)+'%"></span></div>'+
+    '<div class="qcard">'+playerBlock('listen')+body+
+      '<div class="row">'+'<button class="btn" data-act="lprev"'+(L.i===0?' disabled':'')+'>이전 곡</button>'+
+        (pool.length>1?'<button class="btn" data-act="lother">다른 구간</button>':'')+
+        '<button class="btn primary" data-act="lnext">'+(L.i+1<L.q.length?'다음 곡':'끝내기')+'</button></div>'+
+    '</div><div><button class="link" data-act="lexit">목록으로 돌아가기</button></div></section>';
+}
+function playerBlock(mode){
+  return '<div class="player" data-mode="'+(mode||'run')+'"><button class="playbtn" data-act="play" aria-label="'+(mode==='listen'?'재생 또는 정지':'재생 (문항마다 한 번)')+'">'+ICON.play+ICON.stop+'</button>'+
+    '<div class="staffbox"><div class="staff" aria-hidden="true"><div class="played"></div><div class="head"></div></div></div>'+
+    '<div class="ptime mono"><span class="t">재생 버튼을 누르세요</span></div></div>'+
+    '<p class="aerr" hidden>음원을 불러오지 못했습니다. 연결을 확인한 뒤 재생 버튼을 다시 눌러 주세요.</p>';
+}
+// choices show titles without quotation marks; the answer card keeps the official wording
+function optText(o){ return String(o).replace(/'/g,''); }
+function answerBlock(p,id,ni){
+  var P=PBY[p], title=(P.ta&&ni>=0&&P.ta[ni])?P.ta[ni]:P.t;
+  return '<div class="ans"><div class="ans-meta"><span class="mono">No. '+pad2(p)+'</span><span class="ans-c">'+esc(P.c)+'</span></div><div class="ans-t">'+esc(title)+'</div><div class="ans-src">'+esc(originText(p,id))+'</div></div>';
+}
+function subForm(cur){
+  var needT=cur.sub.need==='title';
+  return '<form class="subj" data-form="sub" autocomplete="off" novalidate>'+
+    '<p class="subj-q"><b>'+(needT?'작곡가는 맞혔습니다.':'제목은 맞혔습니다.')+'</b> 이제 '+(needT?'<b>제목</b>을':'<b>작곡가</b>를')+' 직접 쓰세요.</p>'+
+    '<div class="subj-row"><input class="subj-in" id="subin" name="a" type="text" maxlength="80" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="'+(needT?'제목':'작곡가')+' 직접 쓰기" placeholder="'+(needT?'제목':'작곡가 이름')+'" value="'+esc(UI.draft||'')+'">'+
+    '<button class="btn primary" type="submit">확인</button></div>'+
+    '<p class="note">'+(needT?'보기와 같은 기준으로 채점합니다. 따옴표 속 제목은 끝까지 쓰고, 따옴표가 없는 곡은 피아노 협주곡처럼 곡명을 쓰세요. 번호·조성·악장이나 오페라·가곡 같은 말은 없어도 됩니다.':'성만 써도 됩니다. 표기가 조금 달라도 같은 이름이면 정답입니다.')+'</p>'+
+    '<div><button class="link" type="button" data-act="subskip">모르겠음</button></div></form>';
+}
+function pairForm(){
+  var d=UI.pdraft||{c:'',t:''}, at=' type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
+  return '<form class="subj" data-form="pair" autocomplete="off" novalidate>'+
+    '<p class="subj-q"><b>보기가 없는 문항입니다.</b> 작곡가와 제목을 모두 직접 쓰세요.</p>'+
+    '<label class="subj-l" for="pc">작곡가</label><input class="subj-in wide" id="pc" maxlength="60" enterkeyhint="next" placeholder="작곡가 이름"'+at+' value="'+esc(d.c||'')+'">'+
+    '<label class="subj-l" for="pt">제목</label><input class="subj-in wide" id="pt" maxlength="80" enterkeyhint="done" placeholder="제목"'+at+' value="'+esc(d.t||'')+'">'+
+    '<div class="row"><button class="btn primary" type="submit">확인</button><button class="link" type="button" data-act="pairskip">모르겠음</button></div>'+
+    '<p class="note">둘 다 맞아야 정답입니다. 작곡가는 성만 써도 되고, 제목은 보기와 같은 기준으로 채점합니다. 따옴표 속 제목은 끝까지, 따옴표가 없는 곡은 피아노 협주곡처럼 곡명을 쓰세요. 번호·조성·악장이나 오페라·가곡 같은 말은 없어도 됩니다.</p></form>';
+}
+function viewRun(){
+  var r=S.run, cur=r.cur, picked=cur.pk!=null, fin=isFin(cur), okN=r.ans.filter(function(x){return x.ok;}).length;
+  var label={play:'PLAY · 1회차',more:'MORE · '+(S.stage==='more'?'1회차':r.k+'회차 복습'),most:'MOST · '+(S.stage==='most'?'1회차':r.k+'회차 복습'),full:'REPLAY · '+r.k+'회차 전곡 도전',mx:MNU+' · '+r.k+'회차 복습'}[r.type]+(r.mm&&r.type!=='mx'?' · '+MNU:'');
+  var typedPair=!!cur.typed;
+  var opts=typedPair?'':cur.o.map(function(o,i){
+    var cls='opt'; if(picked){ cls+=i===cur.a?' is-right':(i===cur.pk?' is-wrong':' is-dim'); }
+    return '<button class="'+cls+'" role="radio" aria-checked="'+(cur.pk===i)+'" data-act="pick" data-i="'+i+'"'+(picked?' aria-disabled="true"':'')+'><span class="dot" aria-hidden="true"></span><span class="otext">'+esc(optText(o))+'</span><kbd aria-hidden="true">'+(i+1)+'</kbd></button>';
+  }).join('');
+  var sub=(cur.sub&&!cur.sub.res)?subForm(cur):(typedPair&&!(cur.pt&&cur.pt.res)?pairForm():'');
+  var verdict='';
+  if(fin){
+    var last=r.ans[r.ans.length-1], ok=!!(last&&last.ok), note='', head=ok?'정답':'오답', lines='';
+    if(!ok&&last&&last.add){ note+=last.add==='more'?'<span class="tag more">More에 들어감 · '+r.k+'회차</span>':(last.add==='most'?'<span class="tag most">Most로 걸러짐 · '+r.k+'회차</span>':'<span class="tag most">Most · '+r.k+'회차 기록</span>'); }
+    if(!ok&&last&&last.mk) note+='<span class="tag mx">'+MN+' · '+r.k+'회차 기록</span>';
+    if(cur.sub){
+      var nm=cur.sub.need==='title'?'제목':'작곡가', rs=cur.sub.res;
+      if(rs==='bad'||rs==='skip') head='오답 · '+nm+' 쓰기'; else if(rs==='ovr') head='정답 · 직접 인정';
+      lines='<p class="typed"><span class="k">직접 쓴 '+nm+'</span> '+(rs==='skip'?'모르겠음':esc(cur.sub.v))+'</p>';
+      if(rs==='bad'||rs==='skip') lines+='<p class="typed"><span class="k">채점 기준</span> '+esc(cur.sub.need==='title'?keyHint(cur.p):PBY[cur.p].c)+'</p>';
+      if(rs==='bad') lines+='<div class="row"><button class="btn" data-act="subok">정답으로 인정</button><span class="note">같은 곡을 다르게 쓴 경우에만 누르세요.</span></div>';
+    }
+    if(typedPair&&cur.pt){
+      var pt=cur.pt, ps=pt.res, pm=function(v){ return v?'<span class="pm ok">맞음</span>':'<span class="pm bad">틀림</span>'; };
+      if(ps==='bad'||ps==='skip') head='오답 · 작곡가·제목 쓰기'; else if(ps==='ovr') head='정답 · 직접 인정';
+      lines=ps==='skip'?'<p class="typed"><span class="k">직접 쓰기</span> 모르겠음</p>'
+        :'<p class="typed"><span class="k">직접 쓴 작곡가</span> '+esc(pt.c)+pm(pt.okc)+'</p><p class="typed"><span class="k">직접 쓴 제목</span> '+esc(pt.t)+pm(pt.okt)+'</p>';
+      if(ps==='bad'||ps==='skip') lines+='<p class="typed"><span class="k">채점 기준</span> '+esc(PBY[cur.p].c)+' · '+esc(keyHint(cur.p))+'</p>';
+      if(ps==='bad') lines+='<div class="row"><button class="btn" data-act="subok">정답으로 인정</button><span class="note">같은 곡을 다르게 쓴 경우에만 누르세요.</span></div>';
+    }
+    verdict='<div class="verdict '+(ok?'ok':'bad')+'" role="status"><div class="vtop"><strong>'+head+'</strong>'+note+'</div>'+lines+answerBlock(cur.p,cur.c,cur.ni)+'</div>';
+  }
+  var quit='';
+  if(!mustFinish(r)) quit=UI.confirmQuit
+    ? '<div class="confirm">그만두면 지금까지 푼 문항만 기록됩니다.<button class="btn warn" data-act="quit-yes">그만두기</button><button class="btn" data-act="quit-no">계속 풀기</button></div>'
+    : '<button class="link danger" data-act="quit">그만두기</button>';
+  var mtag=r.mm?' <span class="tag mx">'+MN+'</span>':'';
+  return '<section class="run"><div class="qmeta"><span class="mono">'+label+'</span><span class="mono">'+(r.i+1)+' / '+r.q.length+'</span></div>'+
+    '<div class="bar" aria-hidden="true"><span style="width:'+((r.i+(fin?1:0))/r.q.length*100)+'%"></span></div>'+
+    '<div class="qcard">'+playerBlock()+
+      '<h2 class="qprompt">'+(r.i+1)+'. '+(typedPair?'들려주는 음악의 작곡가와 제목을 쓰세요. <span class="sel">(주관식)</span>':esc(QT[cur.t])+' <span class="sel">(1개 선택)</span>')+mtag+'</h2>'+
+      (typedPair?'':'<div class="opts" role="radiogroup" aria-label="보기">'+opts+'</div>')+sub+verdict+
+      (fin?'<button class="btn primary big" data-act="next">'+(r.i+1<r.q.length?'다음 문제':'결과 보기')+'</button>':'')+
+    '</div>'+
+    '<div class="qfoot-row"><span class="mono">맞힘 '+okN+' · 틀림 '+(r.ans.length-okN)+'</span><span class="row"><button class="link" data-act="pause">나중에 이어서</button>'+(UI.confirmQuit?'':quit)+'</span></div>'+
+    (UI.confirmQuit?quit:'')+'</section>';
+}
+function viewSummary(){
+  var L=S.last, nMoreAdd=0, nMostAdd=0, nTyped=0, nMx=0;
+  L.wrong.forEach(function(w){ if(w.add==='more') nMoreAdd++; else if(w.add) nMostAdd++; if(w.mk) nMx++; if(w.mk==='t'||w.mk==='c'||w.mk==='p') nTyped++; });
+  var choiceWrong=nMoreAdd+nMostAdd;
+  var head={play:'PLAY · 1회차 결과',more:'MORE 결과',most:'MOST 결과',full:'REPLAY · '+L.k+'회차 결과',mx:MNU+' 결과'}[L.type]+(L.mm&&L.type!=='mx'?' · '+MNU:'');
+  var msg;
+  if(L.type==='play') msg=choiceWrong?'틀린 '+choiceWrong+'곡이 More로 걸러졌습니다.':'50곡을 모두 맞혔습니다.';
+  else if(L.type==='more') msg=choiceWrong?'다시 틀린 '+choiceWrong+'곡이 Most로 걸러졌습니다.':(L.mm?'객관식은 모두 맞혔습니다.':'More의 곡을 모두 맞혔습니다.');
+  else if(L.type==='most') msg=choiceWrong?choiceWrong+'곡을 또 틀렸습니다. Most에 '+L.k+'회차 기록이 남았습니다.':(L.mm?'객관식은 모두 맞혔습니다.':'Most의 곡을 모두 맞혔습니다.');
+  else if(L.type==='mx') msg=choiceWrong?'곡을 알아보지 못한 '+choiceWrong+'곡은 More·Most에도 '+L.k+'회차로 표시했습니다.':'객관식은 모두 맞혔습니다.';
+  else if(choiceWrong){ var seg=[]; if(nMoreAdd) seg.push('처음 틀린 '+nMoreAdd+'곡은 More에'); if(nMostAdd) seg.push('다시 틀린 '+nMostAdd+'곡은 Most에'); msg=seg.join(', ')+' '+L.k+'회차로 표시했습니다.'; }
+  else msg=L.mm?'객관식은 모두 맞혔습니다.':'모두 맞혔습니다.';
+  if(L.mm){ if(!L.wrong.length) msg='직접 쓰기까지 모두 맞혔습니다.'; else if(nMx) msg+=' '+MN+' 탭에 '+nMx+'곡을 '+L.k+'회차로 기록했습니다'+(nTyped?' (직접 쓰기에서 틀린 '+nTyped+'곡 포함)':'')+'.'; }
+  var unlock='', next='';
+  if(L.from!==L.to){
+    if(L.to==='more'){ unlock='More가 열렸습니다. 이제 More와 Most만 이어서 풀 수 있습니다.'; next='<button class="btn primary big" data-act="goto" data-tab="more">More 풀러 가기</button>'; }
+    else if(L.to==='most'){ unlock='Most가 열렸습니다.'; next='<button class="btn primary big" data-act="goto" data-tab="most">Most 풀러 가기</button>'; }
+    else if(L.to==='done'){ unlock='첫 학습을 마쳤습니다. Replay가 열렸습니다. 이제 퀴즈를 '+MN+' 모드로도 풀 수 있고, '+MN+' 탭이 새로 생겼습니다.'; next='<button class="btn primary big" data-act="goto" data-tab="replay">Replay로 가기</button>'; }
+  }
+  var rows=L.wrong.length?'<ul class="plist">'+L.wrong.map(function(w){
+    var P=PBY[w.p], tag='';
+    if(w.add==='more') tag+='<span class="tag more">More</span>'; else if(w.add) tag+='<span class="tag most">Most</span>';
+    if(w.mk) tag+='<span class="tag mx">'+(w.mk==='x'?MN:MKIND[w.mk])+'</span>';
+    return '<li class="prow nocheck"><span class="pno">'+pad2(w.p)+'</span><span class="pmain"><span class="pc">'+esc(P.c)+'</span><span class="pt">'+esc(P.s)+'</span><span class="tags">'+tag+'</span></span>'+hearBtn(w.p)+'</li>';
+  }).join('')+'</ul>':'';
+  return '<section class="hero'+(L.type==='mx'?' tone-mx':'')+'"><p class="eyebrow">'+head+'</p><div class="sum-score">'+L.ok+' <small>/ '+L.n+'</small></div><p class="lead">'+msg+(unlock?' '+unlock:'')+'</p>'+
+    (next||'')+'<div class="row"><button class="btn" data-act="dismiss">'+(next?'나중에':'확인')+'</button></div></section>'+rows;
+}
+function renderFoot(){
+  var nClass=0, nTotal=0; for(var k in CLIPS){ CLIPS[k].forEach(function(c){ nTotal++; if(c.k==='c') nClass++; }); }
+  var reset=UI.confirmReset
+    ? '<div class="confirm">학습 기록(More·Most'+(S.stage==='done'?'·'+MN:'')+'·회차 기록)을 모두 지울까요?<button class="btn warn" data-act="reset-yes">모두 지우기</button><button class="btn" data-act="reset-no">취소</button></div>'
+    : '<div><button class="link" data-act="reset">학습 기록 초기화</button></div>';
+  $('#foot').innerHTML='<div>문항 음원 '+nTotal+'개 · 7주차 수업에서 교수님이 튼 구간 '+nClass+'개와 주제 구간 '+(nTotal-nClass)+'개 · 한 구간 10초 안팎</div>'+
+    '<div>주제 모음이 있거나 주제가 길고 여러 대목인 곡, 직전 정리에서 기존 편집과 다른 구간이 재생된 곡은 매번 다른 구간이 나옵니다. 나머지 곡은 교수님이 튼 구간이 나옵니다.</div>'+
+    '<div>학습 기록은 사람마다 따로 저장되며, 링크를 함께 쓰는 다른 사람은 볼 수 없습니다.</div>'+reset;
+}
+function render(){
+  if(!UI.tab||!tabAllowedView(UI.tab)) UI.tab=defaultTab();
+  renderSteps();
+  var t=UI.tab, html;
+  var r=S.run;
+  if(r&&tabOf(r.type)===t&&!UI.paused) html=viewRun();
+  else if(S.last&&tabOf(S.last.type)===t) html=viewSummary();
+  else if(t==='play') html=viewPlay();
+  else if(t==='more') html=viewSet('more');
+  else if(t==='most') html=viewSet('most');
+  else if(t==='mx') html=viewMx();
+  else html=viewReplay();
+  $('#view').innerHTML=html;
+  renderFoot(); paint();
+}
+
+/* ---------- listening session */
+function startListen(){
+  if(!UI.picks.length) return;
+  var q=UI.order==='mix'?shuffle(UI.picks):UI.picks.slice().sort(function(a,b){return a-b;});
+  UI.listen={q:q,i:0,c:pickClip(q[0]),shown:false}; render(); window.scrollTo(0,0); playClip(UI.listen.c,0,'main');
+}
+function listenGo(d){
+  var L=UI.listen; if(!L) return; var j=L.i+d;
+  if(j>=L.q.length){ UI.listen=null; stopAudio(); render(); return; }
+  if(j<0) return; L.i=j; L.c=pickClip(L.q[j]); L.shown=false; render(); window.scrollTo(0,0); playClip(L.c,0,'main');
+}
+
+/* ---------- events */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]'); if(!b||b.disabled) return;
+  var act=b.getAttribute('data-act'), v=b.getAttribute('data-v');
+  switch(act){
+    case 'tab': case 'goto':
+      var to=b.getAttribute('data-tab'); if(!tabAllowedView(to)) break;
+      if(act==='goto') S.last=null;
+      UI.tab=to; UI.confirmQuit=false; if(S.run&&tabOf(S.run.type)!==UI.tab) UI.paused=true;
+      if(UI.tab!=='replay'&&UI.listen){ UI.listen=null; } stopAudio(); saveUI(); if(act==='goto') save(); render(); window.scrollTo(0,0); break;
+    case 'start': startRun(b.getAttribute('data-type')); break;
+    case 'resume': if(!S.run) break; UI.paused=false; UI.tab=tabOf(S.run.type); saveUI(); render(); window.scrollTo(0,0); playCurrent(); if($('#subin')) afterAnswer(); break;
+    case 'pause': UI.paused=true; stopAudio(); render(); break;
+    case 'play':
+      if(UI.listen&&UI.tab==='replay'){ if(AU.owner==='main'&&(AU.playing||AU.loading)) stopAudio(); else playClip(UI.listen.c,0,'main'); break; }
+      if(S.run&&S.run.cur&&!S.run.cur.pl&&!(AU.owner==='main'&&(AU.playing||AU.loading))) playCurrent();
+      break;
+    case 'pick': if(b.getAttribute('aria-disabled')!=='true') answer(+b.getAttribute('data-i')); break;
+    case 'subskip': skipSub(); break;
+    case 'subok': overrideTyped(); break;
+    case 'pairskip': skipPair(); break;
+    case 'next': nextQ(); break;
+    case 'quit': UI.confirmQuit=true; render(); break;
+    case 'quit-no': UI.confirmQuit=false; render(); break;
+    case 'quit-yes': quitRun(); break;
+    case 'dismiss': S.last=null; save(); render(); break;
+    case 'setqt': S.set.qt=v; save(); render(); break;
+    case 'setlen': S.set.len=+v; save(); render(); break;
+    case 'setmm': if(S.stage==='done'){ S.set.mm=+v?1:0; save(); render(); } break;
+    case 'hear':
+      var p=+b.getAttribute('data-p');
+      if(AU.owner==='h'+p&&(AU.playing||AU.loading)) stopAudio(); else playClip(pickClip(p),0,'h'+p);
+      break;
+    case 'filter': UI.filter=v; saveUI(); render(); break;
+    case 'selall':
+      var set={};
+      UI.picks.concat(filterBase()).forEach(function(n){set[n]=1;}); UI.picks=keysNum(set); saveUI(); render(); break;
+    case 'selnone': UI.picks=[]; saveUI(); render(); break;
+    case 'order': UI.order=v; saveUI(); render(); break;
+    case 'hide': UI.hide=v==='1'; saveUI(); render(); break;
+    case 'exedit': UI.editExcl=!UI.editExcl; render(); break;
+    case 'exall': S.excl=[]; save(); render(); break;
+    case 'exnone': S.excl=ALL.slice(); save(); render(); break;
+    case 'lstart': startListen(); break;
+    case 'lnext': listenGo(1); break;
+    case 'lprev': listenGo(-1); break;
+    case 'lother': var L=UI.listen; if(L){ L.c=pickClip(L.q[L.i]); render(); playClip(L.c,0,'main'); } break;
+    case 'show': case 'hidet': if(UI.listen){ UI.listen.shown=act==='show'; render(); var tb=$('.rv-btn'); if(tb){ try{ tb.focus({preventScroll:true}); }catch(e){ tb.focus(); } } } break;
+    case 'lexit': UI.listen=null; stopAudio(); render(); break;
+    case 'reset': UI.confirmReset=true; renderFoot(); break;
+    case 'reset-no': UI.confirmReset=false; renderFoot(); break;
+    case 'reset-yes': stopAudio(); S=fresh(); UI.confirmReset=false; UI.listen=null; UI.paused=false; UI.tab='play'; UI.picks=[]; UI.filter='all'; UI.draft=''; saveUI(); save(); render(); window.scrollTo(0,0); break;
+  }
+});
+document.addEventListener('submit',function(e){
+  var f=e.target.closest('form[data-form]'); if(!f) return;
+  e.preventDefault();
+  if(f.getAttribute('data-form')==='pair'){ var c=f.querySelector('#pc'), t=f.querySelector('#pt'); submitPair(c?c.value:'',t?t.value:''); return; }
+  var inp=f.querySelector('input'); submitSub(inp?inp.value:'');
+});
+document.addEventListener('input',function(e){ var t=e.target; if(!t) return; if(t.id==='subin') UI.draft=t.value; else if(t.id==='pc') UI.pdraft.c=t.value; else if(t.id==='pt') UI.pdraft.t=t.value; });
+document.addEventListener('change',function(e){
+  var ic=e.target.closest('input[data-incl]');
+  if(ic){
+    var m=+ic.getAttribute('data-incl'), ex={}; (S.excl||[]).forEach(function(x){ex[x]=1;});
+    if(ic.checked) delete ex[m]; else ex[m]=1;
+    S.excl=keysNum(ex); save();
+    var inc=setFor('full'), kk=maxK()+1, note=$('#exnote'), fb=$('#fullstart');
+    if(note) note.innerHTML='도전 목록 <b>'+inc.length+'</b>곡'+(50-inc.length?' · 뺀 곡 '+(50-inc.length)+'곡':'');
+    if(fb){ fb.textContent=kk+'회차 시작 · '+inc.length+'곡'; fb.disabled=!canStart('full'); }
+    renderSteps(); return;
+  }
+  var cb=e.target.closest('input[data-pick]'); if(!cb) return;
+  var n=+cb.getAttribute('data-pick'), set={}; UI.picks.forEach(function(x){set[x]=1;});
+  if(cb.checked) set[n]=1; else delete set[n];
+  UI.picks=keysNum(set); saveUI();
+  var bt=$('#lstart'); if(bt){ bt.textContent='선택한 '+UI.picks.length+'곡 듣기'; bt.disabled=!UI.picks.length; }
+});
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey) return;
+  var tg=e.target; if(tg&&tg.closest&&tg.closest('input,textarea,select')) return;
+  var onButton=tg&&tg.closest&&tg.closest('button');
+  var r=S.run, inRun=r&&tabOf(r.type)===UI.tab&&!UI.paused&&!(S.last&&tabOf(S.last.type)===UI.tab);
+  if(inRun){
+    if(/^[1-4]$/.test(e.key)&&r.cur.pk==null&&!r.cur.typed){ answer(+e.key-1); e.preventDefault(); return; }
+    if((e.key==='Enter'||e.key==='ArrowRight')&&isFin(r.cur)&&!onButton){ nextQ(); e.preventDefault(); return; }
+  }
+});
+
+UI.tab=(UI.tab&&tabAllowedView(UI.tab))?UI.tab:defaultTab();
+if(S.run) UI.tab=tabOf(S.run.type);
+refreshStale();
+markTyped(S.run);
+render();
+initCloud();
+})();
+</script>
+
+</body></html>
